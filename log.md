@@ -4,6 +4,12 @@
 
 ---
 
+## 2026-11-29
+
+### 新增
+
+- **章节十七**：在知识库与自定义助手对照表中补充 Orkas 的桌面项目工作流及核对报表的用法。
+
 ## 2026-11-28 23:00 · 每日时效更新
 
 > 例行日增量：核对 11-27 之后的官方口径。**模型侧继续静止**——OpenAI changelog 停在 11-24、Google 停在 11-19、Anthropic 停在 11-23、DeepSeek 停在 11-13；Claude Code 2.1.332、Codex 0.172.0、OpenCode 1.19.6、DSH rc.5、ZCode 4.0.0 全部未动。实质变化两处：**Antigravity App 2.36.0**，以及 **OpenClaw 的 npm 通道位移**（`latest` 移到 2026.11.11、`beta` 移到 2026.12.1-beta.1，后者均无 release note）。
