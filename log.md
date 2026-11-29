@@ -4,6 +4,33 @@
 
 ---
 
+## 2026-11-29 23:00 · 每日时效更新
+
+> 例行日增量：核对 11-28 之后的官方口径。**模型侧继续静止**——OpenAI changelog 停在 11-24、Google 停在 11-19、Anthropic 停在 11-23、DeepSeek 停在 11-13，四家模型表逐行核对无变；Claude Code 2.1.332、Codex 0.172.0、OpenCode 1.19.6、DSH rc.5、ZCode 4.0.0、Cursor（changelog 停 11-06）全部未动。今日的实质变化集中在 **OpenClaw**：一天内连发 **v2026.11.11**（00:48Z）与 **v2026.11.12**（05:53Z）两个 stable，`latest` 已指向 11.12。
+
+### 新增
+
+- **章节一 / 新增 2026-11-29（v2026.11.12）行**：11-29 05:53Z 发版，当日为 npm `latest`。八条 Highlight 全是可靠性与一致性——并发提问不丢答案、复用的 Codex worker 跨轮不串台、Matrix 重启后能送出首条加密消息 / WhatsApp 解不出附件不再整体停摆、健康检查支持 Tailscale Serve 与 Funnel 暴露、更新后重启不再被更新器自己的锁卡住、Git 更新能捕获 9.37 升级途中的旧库并拒绝不完整备份、Linux 升级中断后 doctor 可收尾、定时任务不再把「只打印工具调用未真执行」报成成功。Changes 段两条最值得记：**GPT-6.1 Terra 进入官方支持并走原生 OpenAI 路由**；Git 安装可经官方更新器切回 npm 包
+- **章节一 / 新增 2026-11-29（v2026.11.11）行**：11-29 00:48Z 发版，补丁版，官方口径 **100 个 PR / 34 个直接提交 / 40 位贡献者**（release body 折算写作 134 commits，两处口径自洽）。挑出六组会改变行为的：Docker Compose 部署改为共享 Gateway 的 process namespace（**自维护 compose 服务要照做**，否则 CLI 的配置与 channel 命令在 Gateway 运行时会失败）、Linux 引导加 `--install-daemon` 前先探测 user-systemd、Web UI 修拖文件落内嵌预览不挂载 / 模型提供商页闪配置提示 / 浏览器 Talk 静音解锁卡住、Doctor 在全文索引陈旧时备份恢复不再失败、`openclaw secrets apply` 不再误删另一账号唯一明文凭证、`zsh -O/+O` 下 shell 审批不再认错目标脚本。另记两条模型侧事实：llama.cpp 发现改认 llama-server 新默认端口 **9931**；Google **12-01 重路由**的 `gemini-2.5-pro` / `gemini-2.5-flash` 被标 deprecated，配置里用到时 `openclaw doctor` 告警
+
+### 变更
+
+- **章节一 / 2026-11-25（v2026.11.10）行**：删去「11-28 npm `latest` 已移到 2026.11.11，但官方 releases 页与 CHANGELOG 尚无该版条目，故此处仍按 11.10 记」整段，改为「11-29 起已被 11.11 / 11.12 接替」。原句描述的是 11-28 的事实，11-29 官方条目补齐后即成过期注释，且新版已有独立行
+- **章节一 / 2026-11-24（v2026.11.8）行**：`beta` / `latest` 的时点再前移一天——「11-28 两者已分别移到 2026.12.1-beta.1 与 2026.11.11」→「**11-29 两者分别为 2026.12.1-beta.2 与 2026.11.12**」。沿用 11-28 定下的规矩：dist-tag 关系一律带日期，不写成常态
+- **与上次判断的出入**：11-28 判「**v2026.11.11 有 tag 有包、无 release body、无 CHANGELOG，故只记通道位移、不描述内容**」——该判断在 11-28 当时成立（`gh api releases/tags/v2026.11.11` 返 404），但**只撑了不到 20 小时**：npm 于 11-28 04:05Z 发包，release body 于 **11-29 00:48Z** 才发布，`CHANGELOG/2026.11.11.md` 同步变成 200。错在把「发布流水线的一时错位」当成了「官方不打算给这个版本写说明」——**以后遇到「有包无正文」，应记为待复查，而不是记录成结论**
+
+### 修复
+
+- 无（今日无新增死链）
+
+### 工程
+
+- 外链体检 **186 条**：172 条 200；401（`api.deepseek.com` 三端点，无 Key）、403（arena.ai、claude.ai、producthunt、知乎 ×5）、429（cursor.directory）、521（CSDN 反爬）合计 13 条属已知反爬；1 条并发 `000`（`mirror-cn.clawhub.com`）单条复检两次均 200
+- 回扫确认：全仓 `2026.11.10` / `2026.11.11` / npm `latest` 口径只在 ch01 出现，改后一致；其他章节未引用 OpenClaw 版本号
+- 未写（无法确证）：**v2026.11.12 的 PR / 贡献者规模**——release body 未给，`CHANGELOG/2026.11.12.md` 与 `docs.openclaw.ai/releases/2026.11.12` 均 404，官方 releases 页最新只到 11.11，正文已注明「尚无规模数字」，不自己数；OpenClaw `2026.12.1-beta.2`、Codex `0.174.0-alpha.*`、DSH `0.2.3-alpha.3` 均预发布，不写；Antigravity「11-30 下线 Argon / 3.8 Flash」连续第四天只在中文聚合稿出现，官方 changelog（App 2.36.0 与 CLI 1.5.16 为最新）无对应条目，维持不写
+- 当天核对无变化：Anthropic 四档（release notes 最新仍 11-23，`sonnet-4-5` 与 `opus-4-8` fast 的 11-30 退役公告在册，本书未列该两档故不写）、OpenAI 6.2 双档（模型目录仍无 6.2 Terra / Luna，弃用表最早为 12-01 的 `gpt-image` 系列，与本书无关）、Google 四档价（changelog 停 11-19；定价页仍写 Carbon「$2.00 through November 30, 2026」，明日才切换 $4/$20，今日写法仍准确）、DeepSeek（changelog 停 11-13）、智谱 GLM-5.4（官方模型页仍写「The Model API will be made available upon completion of the security assessment」，定价表无 5.4 行）、阿里 `qwen4-max`（模型列表无新旗舰）、Kimi K3.1 Pro（K3.1 Pro 仍为旗舰）、MiniMax、混元、Antigravity App 2.36.0 / CLI 1.5.16、ZCode 4.0.0、Pi tag v1.7.0（正文不标版本）、Cursor 停 11-06
+- **star 数按约定不在本任务内**：未跑 `update_stars.sh`、未核 `stargazers_count`、未改任何 `xx.xK star`
+
 ## 2026-11-28 23:00 · 每日时效更新
 
 > 例行日增量：核对 11-27 之后的官方口径。**模型侧继续静止**——OpenAI changelog 停在 11-24、Google 停在 11-19、Anthropic 停在 11-23、DeepSeek 停在 11-13；Claude Code 2.1.332、Codex 0.172.0、OpenCode 1.19.6、DSH rc.5、ZCode 4.0.0 全部未动。实质变化两处：**Antigravity App 2.36.0**，以及 **OpenClaw 的 npm 通道位移**（`latest` 移到 2026.11.11、`beta` 移到 2026.12.1-beta.1，后者均无 release note）。
