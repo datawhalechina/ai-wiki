@@ -4,6 +4,37 @@
 
 ---
 
+## 2026-11-30 23:00 · 每日时效更新
+
+> 例行日增量：核对 11-29 之后的官方口径。**模型侧继续静止**——OpenAI changelog 停在 11-24、Google 停在 11-19、Anthropic 停在 11-23、DeepSeek 停在 11-13，四家模型表与定价页逐行核对无变；CLI / IDE 的六个版本号全部未动。今日的实质变化落在**订阅套餐的产品形态**：阿里云把 Coding Plan 降级为「旧版」、主线换成 Credits 计量的 Token Plan；腾讯云通用线模型库更新到 GLM-5.4 / Kimi K3.1 Pro。
+
+### 新增
+
+- 无（今日无新增章节条目，改动全部落在既有单元格内）
+
+### 变更
+
+- **章节二 / 阿里云行整行重写**：旧值「阿里云 Coding Plan，Pro 一档 200 元/月」→ 新值「阿里云 **Token Plan**，个人版 39 / 79 / 139 / 312 元/月（Lite / Essential / Standard / Pro），Coding Plan 降为**旧版**（Pro 200 元仍在售）」。依据：官方文档把该页面包屑标为「**Coding Plan（旧版）**」（`help.aliyun.com/zh/model-studio/coding-plan`），新主线 `token-plan-overview` 与 `token-plan-personal-overview` 给出四档价、Credits 限额（20,000 / 45,000 / 80,000 / 200,000）、100 元 / 20,000 Credits 用量包、新客限时价 Lite 19.5 / Essential 39.5 **至 11-30 23:59**、**2026-11-09 20:00 起四档额度上调且 Pro 降价**、Standard / Pro 赠 Harness 权益、`qwen4-max-preview` 已下线并自动路由到 `qwen4-max`
+- **章节二 / 腾讯云行模型库改写**：旧值「通用线 GLM-5.3、Kimi K3、MiniMax-M3；Hy 线 Hy3、Hy4、Hy4 flash」→ 新值「通用线 **GLM-5.4 / GLM-5.3**、**Kimi K3.1 Pro** / K3 / K2.7 Code、**MiniMax-M3.1-Flash**、MiMo-V2.6-Flash；Hy 线另含 **Hy4 preview（2026-12-07 下线）**」。另补两条：**「通用 Token Plan」是原「Token Plan」更名**、MiniMax-M2.7 **已于 2026-11-17 下线**。依据：`cloud.tencent.com.cn/document/product/1823/130060`（更名说明、四档价 39 / 99 / 299 / 599 与 28 / 78 / 238 / 468、积分档 780 / 1,980 / 5,980 / 11,980 与 560 / 1,560 / 4,760 / 9,360、下线日期齐全）
+- **章节二 / 章头注与表头**：核查日期 **2026-09-23 → 2026-11-30**，并在注里区分「阿里云、腾讯云按当日文档重核」与「其余厂商沿用 11-14 复核结论」；表头「价格（2026-09 刊例价）」→「价格（2026-11 刊例价）」
+- **章节二 / 多维对比表与选型建议**（阿里云改轨的连带修正）：入门价格「200 元/月（仅 Pro）」→「**39 元/月（Token Plan Lite）**」；计费单位「请求次数」→「**Credits（旧版按请求次数）**」；「预算充足」行「合起来 239 元/月」→「**312 + 39，合计 351 元/月**」；选型路径「阿里云 Pro（200）」→「**阿里云 Token Plan Pro（312）**」；小标题「Coding Plan 多维对比」→「Coding Plan / Token Plan 多维对比」
+- **章节二 / 趋势结论**：「**阿里云是仍在坚持按请求次数计费的代表**」这句今日起不成立 → 改为「阿里云订阅主线已换成 Token Plan，旧版 Coding Plan 已是仅存代表」；「积分制成为统一度量」一段补入阿里云（Credits 计量）
+- **章节二 / 已过期促销表述**：方舟「抓住 2.5 折窗口更划算」→ 注明「首两月 2.5 折已于 2026-11-08 结束，现按 40 / 200 元刊例价」；FAQ 里「阿里云首月 ¥39.90」限定为「旧版 Coding Plan」
+- **章节三 / 智谱 GLM-5.4 行**：可用平台补「**腾讯云 Token Plan（经 TokenHub）**」。依据：腾讯云 Token Plan 官方可用模型表列有 `glm-5.4`
+- **与以往做法的出入**：ch02 章头的「价格核查于 2026-09-23」自 09-23 那次重构后**一直没随复核前移**（项目记忆里 11-14 已复核过一轮、价未变），页面因此把一个已复核过的章节显示成更旧。错在复核后只改内容、忘了改时效戳——这次一并改到 11-30，并在注里标明哪两行是今日重核、哪些沿用 11-14
+
+### 修复
+
+- 无（今日无新增死链）
+
+### 工程
+
+- **配图重跑**：`scripts/gen_coding_plan_charts.py` 的 `ENTRY_PRICING` / `PRICE_BANDS` 把阿里云从「Coding Plan 200」改为「**Token Plan 39**」与 `[39, 79, 139, 312]`，`VERIFIED_ON` 改 `2026-11-30`，方舟备注去掉已结束的 2.5 折；`CodingPlan_Compare.png` / `CodingPlan_Compare2.png` 已重跑刷新并目视核对（中文、数值、日期均正常）
+- 外链体检 **186 条**：169 条 200；401 ×3（`api.deepseek.com` 三端点，无 Key）、403 ×7、429 ×1（cursor.directory）属已知反爬；6 条并发 `000` 单条复检全部可达（`claude.ai` 返 403，同为反爬）
+- **star 数按约定不在本任务内**：未跑 `update_stars.sh`、未核 `stargazers_count`、未改任何 `xx.xK star`。开工时工作区有 7 个文件的未提交 star 改动（周日周更任务残留），已 stash 后作业、完成后 pop 还原，未纳入本次提交
+- 未写（无法确证 / 超出收录口径）：OpenAI **11-30 生效**的 Agent Builder / Evals / `/v1/prompts` 弃用（本书不覆盖这几项工具）；腾讯 Chatterfly、混元 Hy3D 3.6、千问 Qwen-Audio-3.1-Live（语音 / 3D / 助手类，非 ch01–ch03 收录范围）；MTEB 实时排名（`leaderboard.mteb.org` 为 SPA，取不到数据，维持原表述与「榜单变动很快」的提示）
+- 当天核对无变化：Anthropic 五档（`models/overview` 仍为 Opus 5.5 / Fable 5.2 / Mythos 5.2 / Sonnet 5.5 / Haiku 5.5；release notes 最新 11-23）、OpenAI 6.2 双档与 Healthcare 门类配置（changelog 停 11-24，弃用表最早 12-01 的 `gpt-image` 系列）、Google 四档（定价页仍写 Argon / Carbon「$2.00 through November 30, 2026，$4.00 starting December 1」，今日写法仍准确；弃用页四档均「No shutdown date announced」）、DeepSeek 两档与周边价（`deepseek-flash` $0.003/$0.15/$0.6、`deepseek-v4-pro` $0.022/$0.66/$1.98）、阿里 `qwen4-max`、Kimi K3.1 Pro、智谱 GLM-5.4（定价页仍无 5.4 行）、MiniMax M3 / M3.1-Flash、Mistral Large 4、Claude Code 2.1.332、Codex 0.172.0、OpenCode 1.19.6、DSH rc.5、OpenClaw stable 2026.11.12（dist-tags 三个标签均未动）、Antigravity App 2.36.0 / CLI 1.5.16、ZCode 4.0.0、Cursor 停 11-06、Pi tag v1.7.0（正文不标版本）
+
 ## 2026-11-29 23:00 · 每日时效更新
 
 > 例行日增量：核对 11-28 之后的官方口径。**模型侧继续静止**——OpenAI changelog 停在 11-24、Google 停在 11-19、Anthropic 停在 11-23、DeepSeek 停在 11-13，四家模型表逐行核对无变；Claude Code 2.1.332、Codex 0.172.0、OpenCode 1.19.6、DSH rc.5、ZCode 4.0.0、Cursor（changelog 停 11-06）全部未动。今日的实质变化集中在 **OpenClaw**：一天内连发 **v2026.11.11**（00:48Z）与 **v2026.11.12**（05:53Z）两个 stable，`latest` 已指向 11.12。

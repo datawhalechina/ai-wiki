@@ -40,12 +40,12 @@ ENTRY_PRICING = [
     ("tencent_hy", "腾讯云 Hy 线",   28,  "cn",   "混元专属"),
     ("tencent_gen", "腾讯云通用线",  39,  "cn",   "多模型"),
     ("xiaomi",   "小米 MiMo",      39,  "cn",   ""),
-    ("volcano",  "方舟 Coding Plan", 40, "cn",   "限时 2.5 折至 ¥9.9"),
+    ("volcano",  "方舟 Coding Plan", 40, "cn",   "2.5 折活动已结束，按刊例价"),
     ("kimi",     "Kimi 会员",      49,  "cn",   "四档均可调用 Kimi Code"),
     ("minimax",  "MiniMax Token Plan", 49, "cn", "国际站 $22"),
     ("glm",      "智谱 GLM",       118, "cn",   "自 49 元起上调"),
     ("xfyun",    "讯飞 Astron",    199, "cn",   "原 19 元档已下线"),
-    ("aliyun",   "阿里云 Coding Plan", 200, "cn", "Lite 已停售，新客首月 ¥39.9"),
+    ("aliyun",   "阿里云 Token Plan", 39, "cn", "旧版 Coding Plan Pro ¥200"),
     ("opencode", "OpenCode Go",    72,  "intl", "$10/月，按 7.2 折算"),
 ]
 
@@ -61,11 +61,11 @@ PRICE_BANDS = [
     ("方舟 Coding Plan",     [40, 200]),
     ("联通云元景",           [15, 30, 45]),
     ("讯飞 Astron",         [199, 999]),
-    ("阿里云 Coding Plan",   [200]),
+    ("阿里云 Token Plan",   [39, 79, 139, 312]),
 ]
 
 USD_CNY = 7.2
-VERIFIED_ON = "2026-09-23"
+VERIFIED_ON = "2026-11-30"
 
 # ---------------------------------------------------------------- 字体
 
