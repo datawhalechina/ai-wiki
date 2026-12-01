@@ -4,6 +4,35 @@
 
 ---
 
+## 2026-12-01 23:00 · 每日时效更新
+
+> 例行日增量：核对 11-30 之后的官方口径。**模型侧仍然静止**——OpenAI changelog 停在 11-24、Anthropic 停在 11-30（只有企业分析与退役条目）、Google changelog 的旧地址已 301 到 `aistudio.google.com/docs/changelog`、DeepSeek 停在 11-13、Kimi 停更在 10 月；Gemini 仍是 Argon / Carbon / Hydrogen / Neon 四档，智谱 GLM-5.4 的 API 依旧写着「安全评估完成后开放」。今日的实质变化在**工具与产品侧**：OpenClaw 一天一发且首次把 GLM-5.4 收进模型目录、Claude Code 一次性铺开 mod 接口、Antigravity 与 ZCode 各自发版；另有一处**由日期滚动带来的价格口径变化**——Google 给 Argon / Carbon 的推广价今天到期。
+
+### 新增
+
+- **章节一 / 最新动态**：新增 `2026-12-01 · v2026.11.13` 一行。官方口径 **511 个 PR / 193 个直接提交 / 54 位贡献者**，定位为「聚焦模型、更新、消息与 Web UI 的可靠性」的补丁版。要点：① `zai/glm-5.4` **进入模型目录并成为新建 Z.AI Coding Plan 配置的默认模型**；② Google 图像生成默认档换成 **Nano Banana 2.1**（`google/gemini-nano-banana-2.1`，14 张参考图、`1:4`/`4:1`/`1:8`/`8:1` 全景比例、1K/2K/4K）；③ Gemini 经 ClawRouter 改用**原生推理**，不再靠提示词把思考包进文本标签；④ Claude CLI 会话的展示与状态大面积修正；⑤ `openclaw status --usage` 与 Usage 视图显示 z.ai GLM Coding Plan 的 **5 小时 / 每周额度池**；⑥ 安装与更新侧的四个坑。依据：`releases/tags/v2026.11.13`（12-01 01:34Z，`prerelease=false`）+ `CHANGELOG/2026.11.13.md`。**规模数字取两者一致的口径**——release body 写「706 commits / 511 PR / 54 contributors」，CHANGELOG 写「511 PR / 193 direct commits / 54 contributors」，PR 与贡献者一致、commit 计数口径不同，故只写后三者
+
+### 变更
+
+- **章节四 / Claude Code**：旧值「最新 **2.1.332**（2026-11-25）」→ 新值「最新 **2.1.333**（2026-11-30，19:04Z 发包）」，原 2.1.332 降为「前一版」。新版五条值得记：`/code-review` 读仓库根 `REVIEW.md`；工作流里**可只停一个 agent**、其余继续；**mod 接口一次性铺开**（`$.session.load`、`$.fs.remove`/`rename`/`copy` 与 `ifVersion` 比较写入、`$.ui.render`、`$.model.stream`、`$.http.stream`、`$.tool.register` 特征位、`ui.key`、`$.state.set` 的 `lasts:"transcript"`、`$.session.waitUntil`、OTel `claude_code.plugin_event`）；新增 `session.state` / `session.load` 事件；触顶 429 补 `spend_limit_reached`。修复侧记 8 条长尾卡死（`-p` 管道尾丢失、`git status` 慢导致空等 10 分钟、大文件与大 MCP 结果卡 10 分钟、HTTP MCP 无 GET 流挂 5 分钟、Linux 内存 GB 级 + CPU 100%、`!` 命令读 stdin 挂 10 分钟、`asyncRewake` 无限唤醒）。依据：`anthropics/claude-code` 的 `CHANGELOG.md` + npm `time` 两处
+- **章节七 / Antigravity App**：旧值「App 最新 **2.36.0**（2026-11-27）」→ 新值「App 最新 **2.37.0**（2026-11-30）」，原 2.36.0 降为「前一版」。2.37.0 的主题是**付费边界的可见性**：模型选择器把「不在当前套餐内」的模型收进升级提示分组、页脚显示当前套餐与升级按钮；**View Usage 把余量 ≤20% 的额度标红**；侧栏对话可拖进消息框当引用。修复里最值得记的是**管理员禁掉的 Always allow 规则不再可能在回合中被恢复并静默放行**（权限绕过口子），以及 MCP App 出现时回复被折叠进 Worked for 里看不见。4 项改进 + 7 项修复。依据：`antigravity.google/docs/changelog` 的 `id="rel-hub-2.37.0"` 段落（`data-release-time="1795996800000"` = 2026-11-30）。⚠️ App 的锚点前缀已从 `rel-app-*` 变成 **`rel-hub-*`**，只按旧前缀 grep 会判成「没有新版本」
+- **章节七 / ZCode**：旧值「同日发 **4.0.0**」（11-23）→ 新值「**2026-12-01 发 4.1.2**」，原 4.0.0 保留为「同日」那一版的说明。4.1.2 要点：**远程项目支持工作树**并可在设置里统一管理、右栏可直接预览文本 / PDF / 视频 / Office 附件、新建标签页可搜浏览器 / 文件 / 功能、MCP 新增「同项目会话共用一个进程」开关、**主智能体选 GLM-5.4 时内置子智能体「默认」档自动组 GLM-5.3-Flash**、浏览器任务可接管本机 Chrome / Edge 并设默认浏览器、目录与「变更」区新增 Git 菜单（提交 / 推送）、超 10 页 PDF 改分页按需引用、大文本预览上限 512 KB。依据：`zcode.z.ai/changelog`（「4.1.2 / 发布于 2026年12月1日」）
+- **章节三 / Google 行与调价提示（2 处，同一件事）**：旧值「Argon 与 Carbon 的推广价 $2/$10 **只到 2026-11-30**，12-01 起 $4/$20」→ 新值「**已于 2026-11-30 到期**，**12-01 起按 $4/$20 计价**（缓存输入 $0.10 → $0.20）」；同章「按现价做的预算要留出这一档」改为「按旧价做的预算要按翻倍后重算」。依据：`ai.google.dev/gemini-api/docs/pricing` 的 Argon / Carbon 两表仍逐行写着「$2.00 through November 30, 2026 / $4.00 starting December 1, 2026」——**页面文案没删，但今天起生效的就是后者**，所以改的是叙述时态而非数字；同页 Neon 仍 $3/$15、缓存 $0.15（仅隐式），Hydrogen 未变
+- **章节三 / 智谱 GLM-5.4 行**：可用平台补「**12-01 起 OpenClaw 的模型目录也收录 `zai/glm-5.4`，并把它设为新建 Z.AI Coding Plan 配置的默认模型**」。依据：OpenClaw `CHANGELOG/2026.11.13.md` 的 Models and Providers 段；这一条同时印证了 GLM-5.4「**只有套餐通道、无 per-token API**」的现有口径，故未改动该行的价格结论（官方模型页今日仍写 "The Model API will be made available upon completion of the security assessment"）
+- **与上次判断的出入**：11-30 那轮写的「Google 定价页今日写法仍准确」在当时成立，今天不再成立——**不是判断错了，是日期滚过了 11-30**。这类「截止日型」表述必须在跨日时主动复核，不能沿用前一天结论
+
+### 修复
+
+- 无（今日体检 186 条外链，无新增死链）
+
+### 工程
+
+- 外链体检 186 条：171 条 200；401 × 3（`api.deepseek.com` 无 Key，属预期）、403 × 7（zhihu × 5、`claude.ai`、`arena.ai`、`producthunt`，均为反爬）、429 × 1（`cursor.directory`）；**3 条并发超时（`000`）单条复检全 200**（`blog.eimoon.com`、`lancedb.com`、`z.ai`）
+- `npm run build` 通过（1.62s）
+- ⚠️ 环境：开工时 7 个文件带未提交的 **star 改动**（周更任务残留）。按本任务不碰 star 的约定，先 stash、作业完成后 pop 还原，**未纳入本次提交**
+
+---
+
 ## 2026-11-30 23:00 · 每日时效更新
 
 > 例行日增量：核对 11-29 之后的官方口径。**模型侧继续静止**——OpenAI changelog 停在 11-24、Google 停在 11-19、Anthropic 停在 11-23、DeepSeek 停在 11-13，四家模型表与定价页逐行核对无变；CLI / IDE 的六个版本号全部未动。今日的实质变化落在**订阅套餐的产品形态**：阿里云把 Coding Plan 降级为「旧版」、主线换成 Credits 计量的 Token Plan；腾讯云通用线模型库更新到 GLM-5.4 / Kimi K3.1 Pro。
