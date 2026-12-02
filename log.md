@@ -4,6 +4,33 @@
 
 ---
 
+## 2026-12-02 23:00 · 每日时效更新
+
+> 例行日增量：核对 12-01 之后的官方口径。**模型侧第四天完全静止**——OpenAI changelog 停在 11-24、Google 四档价与模型页无变（3.8 / 3.6 Flash 的推广价到 12-31 属既有条目）、Anthropic 12-01 只发了 Claude Managed Agents 的 Bedrock 测试版（非模型）、DeepSeek 停在 11-13、Kimi 停更在 10 月、智谱 GLM-5.4 仍只走套餐通道。今日实质变化集中在**工具与产品形态**：OpenClaw 交出月更大版本、Claude Code 与 Codex 各进一版，以及一件昨天漏掉的大事——**Cursor 正式更名为 Grok Build**。
+
+### 新增
+
+- **章节一 / 最新动态**：新增 `2026-12-02 · v2026.12.1` 一行。官方口径 **3,184 个 PR / 280 个直接提交 / 180 位贡献者**（release body 折算写作 3,466 commits），12-02 05:55Z 发布，当日 npm `latest` 与 `beta` 均指向该版。三条 Highlight 都是能力线：① **Code Mode** 让 agent 不再每步停下来思考，改为把若干动作合并连续执行，更快、更省 token，审批与权限照旧；长命令运行中可插话 Steering、只读步骤后可由兜底模型收尾、长静默命令走自己的超时；② **Tool Search** 按需取工具说明，插件再多也不把全部指令塞进每条消息（本地 Ollama 仍默认直挂 `web_search` / `web_fetch` / `memory_search` / `memory_get`；长网页与分页结果改用模型完整结果预算，不再卡 20,000 字符）；③ **Templates** 把 agent 的指令、技能、插件与定时任务打包成可分享起点，**不含聊天记录、记忆与凭证**，入口 `Customize > Templates`，`openclaw templates add ./my-template` 免重启装本地模板。依据：`releases/tags/v2026.12.1`（`prerelease=false`）+ `CHANGELOG/2026.12.1.md`，两处 PR 与贡献者数一致
+
+### 变更
+
+- **章节七 / Cursor → Grok Build（改名，全章 8 处 + ch05 / ch06 目录条目）**：旧值「**Cursor**，归属 Anysphere（8-14 起 SpaceX 全资子公司）」→ 新值「**Grok Build（原 Cursor）**」。要点：① 原 Cursor 桌面端成为 **Grok Build 桌面版**，IDE、历史 Agent 会话、云端 Agent 与第三方模型全部照旧，仍可调 Anthropic / Google / 开源模型；② 原 **Grok Build TUI** 转为配套终端工具并接手 Cursor 的 agent harness；③ **Agents Window 从底层重写**，不再架在 IDE 的 VS Code 内部结构上，重活挪进 worker 线程，官方称加载更快、内存更省、响应快 **3 倍**，按「同时管几十上百个 agent」设计，即日**开放公测**、数周内扩大；④ 同批功能：多人共享上下文的 **Projects**、部署成 URL 的 **Apps**、**Agents SDK**、本地与云端 **computer use**、合上笔记本仍跑的 SSH agent。依据：官方公告 `grok.com/news/cursor-is-now-grok-build` + `cursor.com` 全站横幅 + 环球网 / 北方网 / 新浪财经三家同日报道（12-01）
+- **章节四 / Claude Code**：旧值「最新 **2.1.333**（2026-11-30）」→ 新值「最新 **2.1.334**（2026-12-01）」，原 2.1.333 降为「前一版」。要点：**`/model` 加搜索框**（模型数 > 25 时出现）、**`/code-review` 的 `REVIEW.md` 支持目录级**（顺改动所在目录往上找）、`/config` 新增 **Auto-compact window** 一行、mod 面板可占满终端（`placement: "full"` + `Client` 的 `autoFocus`）、`modelPricing` 补 `cacheWrite5m` / `cacheWrite1h`（Haiku 5.5 另有 `longPrompt`）、`claude gateway --config <file> --check config` 只校验不启动、Windows on Arm 补 `/desktop`。修复侧以 Code Mode 与网关为主：对不支持关思考的模型发「关思考」请求会失败（改为重发时去掉该设置）、Code Mode 脚本工具调用被算进上下文导致过早压缩、2.1.333 里 Code Mode 子代理跑超 10 分钟报 `Agent stalled`、mTLS 证书一次临时 400 后切到过期证书、worktree 起错分支或丢掉未推提交。依据：`anthropics/claude-code` 的 `CHANGELOG.md`（`## 2.1.334`，December 1, 2026）+ npm `time.modified`
+- **章节四 / Codex CLI**：旧值「最新 **0.172.0**（2026-11-24）」→ 新值「最新 **0.173.0**（2026-12-02）」，原 0.172.0 降为「前一版」。要点：自定义状态行可左 / 中 / 右对齐或铺满整行；终端 Markdown 补齐 Mermaid 连线多行标签、行间公式 underbrace、`\widetilde`；**MCP 连接默认共享**并兼容要求 `initialize` 打头的旧服务器；hook 支持 `onFailure: "block"`（`PreToolUse` 失败即不跑工具）；`features.daemon_updates = false` 可同时禁掉定时与手动守护进程更新；未配 `config_server.oauth` 时自动发现 OAuth 端点。依据：`openai/codex` 的 `rust-v0.173.0` release body（12-02 02:16Z，`prerelease=false`）+ npm `0.173.0`
+- **章节二 / 阿里云 Token Plan**：旧值「新客限时价 Lite **19.5** / Essential **39.5** 元，**仅到 2026-11-30 23:59**」→ 新值「**已于 2026-11-30 23:59 结束**（帮助文档仍并排展示这两个价并附截止说明，新订阅按 39 / 79 元计）」。依据：`help.aliyun.com/zh/model-studio/token-plan-personal-overview`（页面更新于 12-02 22:16，价格表仍列新客价，但有效期说明写明「至 2026 年 11 月 30 日 23:59:59」）——**页面不会删过期促销，生效的是截止日**
+- **章节二 / 腾讯云 Token Plan**：通用线模型列补 **GLM-5.2**，并标注 **DeepSeek-V4 Flash / Pro「原厂直供」两档将于 2026-12-10 下线**（各含 3 个带 `deepseek/` 前缀的模型 ID），替代为 TokenHub 自营的 `deepseek-v4.1-flash-1017` 与 `deepseek-v4-pro-0813`。依据：`cloud.tencent.com.cn/document/product/1823/130060`（更新于 12-01 16:19）的可用模型表
+- **章节三 / OpenAI 语音线**：补一句「**`gpt-live-1` 已于 2026-12-01 列入弃用，2027-06-01 关停，官方指定替代即 1.1**」。依据：`developers.openai.com/api/docs/deprecations` 新增行（Notice date 2026-12-01）
+- **与上次判断的出入**：昨天写「Cursor changelog 停在 11-06 → 无更新」，今天证明**漏了**。原因：**品牌迁移不进 changelog**——cursor.com 的 changelog 仍停 11-06，改名只体现在全站横幅（`Cursor is now Grok Build` → `grok.com/product/build`）与 `grok.com/news`。以后扫 IDE 类产品，除 changelog 还要看**站点横幅 / 首页 / news 入口**，否则「产品形态变化」整段漏掉（与 11-30 阿里云「降级为旧版」同一类坑）
+
+### 修复
+
+- 无（今日体检 178 条外链，无新增死链）
+
+### 工程
+
+- 外链体检 178 条：165 条 200；403 × 10（zhihu × 5、`claude.ai`、`arena.ai`、`replit.com`、`producthunt`、**`grok.com` 的 Cloudflare 盾**）、521 × 1（CSDN 反爬）、429 × 1（`cursor.directory`）；1 条 `000`（`trae.ai`）单条复检 200
+- 构建通过（1.61s）
+
 ## 2026-12-01 23:00 · 每日时效更新
 
 > 例行日增量：核对 11-30 之后的官方口径。**模型侧仍然静止**——OpenAI changelog 停在 11-24、Anthropic 停在 11-30（只有企业分析与退役条目）、Google changelog 的旧地址已 301 到 `aistudio.google.com/docs/changelog`、DeepSeek 停在 11-13、Kimi 停更在 10 月；Gemini 仍是 Argon / Carbon / Hydrogen / Neon 四档，智谱 GLM-5.4 的 API 依旧写着「安全评估完成后开放」。今日的实质变化在**工具与产品侧**：OpenClaw 一天一发且首次把 GLM-5.4 收进模型目录、Claude Code 一次性铺开 mod 接口、Antigravity 与 ZCode 各自发版；另有一处**由日期滚动带来的价格口径变化**——Google 给 Argon / Carbon 的推广价今天到期。

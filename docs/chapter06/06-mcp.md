@@ -79,7 +79,7 @@ MCP 的传输与状态模型经历了两轮重要变化，选型和排错前建�
 | ----------------------------------------------------------------------------- | --------------------- |
 | **[Claude Desktop](https://claude.ai/)**                                      | Anthropic 官方桌面客户端     |
 | **[Claude Code](https://code.claude.com/docs/zh-CN/overview)** | Anthropic 终端级 AI 编程助手 |
-| **[Cursor](https://www.cursor.com/)**                                         | AI 原生 IDE（基于 VSCode）  |
+| **[Grok Build](https://grok.com/product/build)**（原 Cursor）                  | AI 原生 IDE（基于 VSCode，2026-12-01 更名） |
 | **[Devin Desktop](https://devin.ai/desktop)**（原 Windsurf）                   | Cognition 出品 AI IDE（2026-06 更名） |
 | **[TraeCode](https://www.trae.cn/)**                                          | 字节 出品 AI IDE（2026 由 TRAE IDE 更名） |
 | **[Cherry Studio](https://www.cherry-ai.com/)**                               | 支持多模型并行对话的跨平台AI桌面客户端  |

@@ -35,7 +35,7 @@ pdf/
 | **[Anthropic 官方 Skills](https://github.com/anthropics/skills)** | 198.7K star，19 个官方技能 | 官方维护，质量最高，与 Claude Code 深度绑定 |
 | **[OpenClaw Skills Registry](https://github.com/VoltAgent/awesome-openclaw-skills)** | 53.9K star，5400+ 技能 | OpenClaw 生态最大技能合集，社区驱动 |
 | **[awesome-claude-skills](https://github.com/travisvn/awesome-claude-skills)** | 15.9K star | 精选 Claude 技能和工具列表 |
-| **[Cursor Skills](https://cursor.com/cn/docs/skills)** | IDE 内建 | Cursor 生态，Agent/MCP 集成 |
+| **[Cursor Skills](https://cursor.com/cn/docs/skills)** | IDE 内建 | Cursor 生态（现名 **Grok Build**），Agent/MCP 集成 |
 
 ## Anthropic 官方技能一览
 
@@ -92,7 +92,7 @@ pdf/
 - **刚接触 Skill** → 先从 Anthropic 官方 19 个技能开始，质量高、文档全
 - **需要特定功能** → 搜索 [OpenClaw Skills Registry](https://github.com/VoltAgent/awesome-openclaw-skills)（5400+），按分类筛选
 - **自定义工作流** → 用 [skill-creator](https://github.com/anthropics/skills/tree/main/skills/skill-creator) 创建专属技能
-- **IDE 内使用** → Cursor / Devin Desktop（原 Windsurf）/ TraeCode 各有内建 Skills 生态，在 IDE 内直接激活
+- **IDE 内使用** → Grok Build（原 Cursor）/ Devin Desktop（原 Windsurf）/ TraeCode 各有内建 Skills 生态，在 IDE 内直接激活
 
 ## 延伸学习
 
