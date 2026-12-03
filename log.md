@@ -4,6 +4,32 @@
 
 ---
 
+## 2026-12-03 23:00 · 每日时效更新
+
+> 例行日增量：核对 12-02 之后的官方口径。今日两条**模型侧**实质变化分别出在 Google 与智谱：Google 12-01 把 **Gemini 4 Argon 列入弃用**（12-15 起 API 自动路由到 Carbon），12-02 又发了 **Gemini 4 Live / Live Translate**；智谱 **GLM-5.4 的按量 API 于 12-02 正式开放**，价格与 GLM-5.3 相同——此前连续十天写的「只走套餐、无公开单价」到期作废。工具侧只有 Claude Code 进一版（2.1.335）；OpenAI / Anthropic / DeepSeek / Kimi / 阿里 / MiniMax / 腾讯混元 / Mistral 均无模型变动。
+
+### 新增
+
+- **章节三 / Google 语音线**：Google 行补 **Gemini 4 Live（`gemini-4-live`）与 Gemini 4 Live Translate（`gemini-4-live-translate`）**（12-02）：把快速对话与后台推理并到同一个端点（省掉 `thinking_level` 或设 `MINIMAL` 时首字延迟比 3.8 Live 快 3 倍以上，给 `LOW`/`MEDIUM`/`HIGH` 走多步推理与异步工具），Token 价与 3.8 Live / 3.5 Live Translate **完全一致**（输入 $0.75 文本、$3.00 或 $0.005/分钟音频、$1.00 或 $0.002/分钟图像视频；输出 $4.50 文本、$12.00 或 $0.018/分钟音频），且仍有免费档；弃用表把 3.8 Live 的替换目标指向 4 Live，但**未给下线日**。依据：`ai.google.dev/gemini-api/docs/changelog`（December 2, 2026 两条）+ `docs/pricing#gemini-4-live` + `docs/deprecations`（新增 `gemini-4-live` / `gemini-4-live-translate` 行，均「No shutdown date announced」）
+
+### 变更
+
+- **章节三 / Gemini 4 Argon 弃用**：旧值「四个 Gemini 4 档位在弃用表上**都没有下线日期**」→ 新值「**Argon 于 2026-12-15 停止服务**：AI Studio 不再能选，`gemini-4-argon` 的 API 请求**自动路由到 `gemini-4-carbon`** 并按 Carbon 价计费；Carbon / Hydrogen / Neon 三档仍无下线日」。连带在同章表格下的提示里加一条选型陷阱（别再以 Argon 为基线，Carbon 同价但思考 token 更多）。依据：release notes 12-01 条目 + 弃用表 `gemini-4-models`（Argon release 2026-10-13 / shutdown **2026-12-15** / replacement `gemini-4-carbon`）+ Carbon 迁移指南
+- **章节三 / 智谱 GLM-5.4 API 开放**：旧值「⚠️ **Model API 未开放**……**没有公开的 per-token 价格**」→ 新值「**2026-12-02 已开放**：模型代码 `glm-5.4`，国际站 **$1.40 / $0.26 缓存命中 / $4.40**，国内 **¥8 / ¥2 / ¥28** 每百万 token（缓存存储限时免费），与 GLM-5.3 **同价**；`thinking.type` 只接受 `enabled`、`reasoning_effort` 取 low / high / max（默认 max）、流式工具调用建议 `stream` + `tool_stream` 同开；**权重仍未开源**」。连带改选型建议里「只有 Coding Plan 能用、API 未开放，按 token 计费仍走 5.3」的旧口径。依据：`docs.z.ai/guides/llm/glm-5.4`（How to Use → Model API）+ `docs.z.ai/guides/overview/pricing`（Latest Models 表）+ `docs.bigmodel.cn/cn/guide/start/pricing`（国内 ¥8/¥28）+ 迁移指南 `migrate-to-glm-new`
+- **章节四 / Claude Code**：旧值「最新 **2.1.334**（2026-12-01）」→ 新值「最新 **2.1.335**（2026-12-03）」，2.1.334 降为「前一版」。要点：`claude mcp add --web` 在终端把远程 MCP 服务器加成 claude.ai 连接器；新增 **`/claude-api harness-audit`** 扫「为旧模型写的 harness 代码」（循环上限、子代理、上下文管理、注入提醒、会话启动代码）并给 diff，配套 `prompt-audit` 加严；新增 **`Interrupt` 钩子事件**，`session.stop` 补 `source` / `via`；Tab 补全铺到 `/model`、`/effort`、`/mcp`、`/advisor`、`/tui`、`/color`；全屏下点回复里的文件路径可在聊天右侧打开并定位到行；云会话可加载仓库 `.claude/skills`；`/access` 看验证计划。行为变化：企业关掉「Allow local MCP servers」后本地 MCP 会被停、macOS computer use 换更严的安全规则。依据：`anthropics/claude-code` release `v2.1.335`（12-03 00:17Z，`prerelease=false`）+ npm `latest`
+- **章节四 + 章节七 / Antigravity 第三方模型**：旧值「Claude Sonnet 4.6 / Opus 4.6 与 gpt-oss-120b」→ 新值「**Claude Sonnet 5.5 / Opus 5.5**」——官方模型页已不再列 4.6 两档与 gpt-oss-120b；并补一句免费档只有 Gemini 4 Neon / Carbon / Hydrogen 三档，Argon 与 Claude 需付费 Google AI Pro。依据：`antigravity.google/docs/models` 的模型选择器清单（按套餐分组）
+- **与上次判断的出入**：11-26 到 11-29 连续四天判「Antigravity 11-30 下线 Argon / 3.8 Flash」是中文聚合稿编的、官方无条目，故未写。今天官方 changelog 确有 **Argon 弃用**，但**日期是 12-15 不是 11-30**、形态是「API 自动路由到 Carbon」而非「下线」；**3.8 Flash 至今在弃用表上仍是「No shutdown date announced」，Antigravity 里也仍可选**。→ 当时「不写」的结论仍成立（传闻的细节全错），今天按官方条目补写
+- **与上次判断的出入（续）**：12-01 已把「Argon / Carbon 12-01 起 $4/$20」写进正文注释，却漏了同章编程场景对比表里的「$2 / $10（推广价）」——同章两处打架，今天一并修正（老坑：改一处要回扫同章表格）
+
+### 修复
+
+- **章节三 / 编程场景对比表**：`Gemini 4 Carbon` 单价「$2 / $10（推广价）」→「**$4 / $20**」，与正文注释及 12-01 起生效的 Standard 价对齐
+
+### 工程
+
+- 外链体检 186 条：170 条 200；401 × 3（`api.deepseek.com` 三端点，无 Key 属正常）、403 × 10（zhihu × 5、`claude.ai`、`arena.ai`、`replit.com`、`producthunt`、`grok.com` 的 Cloudflare 盾）、521 × 1（CSDN 反爬）、429 × 1（`cursor.directory`）；1 条 `000`（`warp.dev`）单条复检 200
+- 构建通过（1.74s）
+
 ## 2026-12-02 23:00 · 每日时效更新
 
 > 例行日增量：核对 12-01 之后的官方口径。**模型侧第四天完全静止**——OpenAI changelog 停在 11-24、Google 四档价与模型页无变（3.8 / 3.6 Flash 的推广价到 12-31 属既有条目）、Anthropic 12-01 只发了 Claude Managed Agents 的 Bedrock 测试版（非模型）、DeepSeek 停在 11-13、Kimi 停更在 10 月、智谱 GLM-5.4 仍只走套餐通道。今日实质变化集中在**工具与产品形态**：OpenClaw 交出月更大版本、Claude Code 与 Codex 各进一版，以及一件昨天漏掉的大事——**Cursor 正式更名为 Grok Build**。
