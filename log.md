@@ -4,6 +4,32 @@
 
 ---
 
+## 2026-12-04 23:00 · 每日时效更新
+
+> 例行日增量：核对 12-03 之后的官方口径。**模型侧第五天静止**——OpenAI changelog 仍停 12-03 的 Health alerts（可观测性，非模型）、Google 12-04 只加了「隐式缓存可落盘」这一条能力（无新档、无改价）、Anthropic 12-03 发的是 Terraform provider beta（非模型）、DeepSeek 停 11-13、智谱定价页与模型清单无变、Kimi / 阿里 / MiniMax 均无变。今日实质变化全在**工具侧，且都是当日新版本**：Claude Code 一天内连发两版、Codex 进 0.174.0、OpenClaw 出补丁版 2026.12.2、Antigravity App 到 2.38.0。
+
+### 新增
+
+- **章节一 / OpenClaw v2026.12.2**：新增 `2026-12-03` 一行（12-03 20:44Z，`prerelease=false`）。官方定位**补丁版**，聚焦更新、长对话、记忆与模型登录的可靠性，口径 **65 个 PR / 43 个直接提交 / 38 位贡献者**；当日 npm `latest` 与 `beta` 均指向该版，`extended-stable` 仍为 **2026.10.34**。四条值得记：① **Google Antigravity 进模型选择器**（把独立 ACP 运行时放进 Gateway 主机的 `PATH`、配好 helper 与登录方式并登录后刷新 Models；普通工具权限仍走 OpenClaw 审批，部分固定选项的提示仍需交互式 Antigravity 客户端）；② **Gemini 4 Neon / Carbon 可用 Gemini API Key 跑**，不再只认 Google AI Ultra，套餐请求失败时回落到已配 Key、按 Gemini API 价计费并在 Usage 显示；③ **MiniMax Music 3.0 接入**（API Key 与 OAuth 两条路），但 **Music 2.6 仍是默认**，且官方**已停掉音乐 API 免费档**（免费模型 ID 仍在列表里，付费访问只对既有付费用户开放）；④ **Z.AI 侧修正** Coding Plan 识别、GLM-5.4 思考设置与上下文上限，并为 Standard API 补 **GLM-5.3-FlashX / GLM-5.3-FlashX-Legal**。另两条体验改动：没配模型时直接打开 Settings → Models；长对话在小上下文模型上不再直接报超限，改为多摘要一部分旧对话、保留待发消息后继续。依据：`releases/tags/v2026.12.2` + `CHANGELOG/2026.12.2.md`（两处 PR 与贡献者数一致）+ npm `dist-tags`
+
+### 变更
+
+- **章节四 / Claude Code**：旧值「最新 **2.1.335**（2026-12-03）」→ 新值「最新 **2.1.336**（2026-12-03 20:16Z）」，2.1.335 降为「前一版」。要点：① **企业托管面打通**——Enterprise Admin Console 管理的组织会把**控制台里配的 hooks 与状态行**下发到 Claude Code（含此前只存在控制台里的钩子），且 **Bedrock / Mantle / Google Cloud Agent Platform / Microsoft Foundry 四种连接都能配 base URL**，Bedrock 代理可走 IdP 登录（管理员登记 `/gateway-sign-in/callback` 后 `/login`）；`/status` 新增两行说明所选 AWS profile 与登录方式同 `ANTHROPIC_BASE_URL` 的关系，并新增托管项 **`allowedAdminConsoleOrgUUIDs`**（登录后套用指定组织设置，且不像 `forceLoginOrgUUID` 那样禁掉 API Key / token）；② **`/help` 命令列表可搜索**（搜索框改单行输入）；③ 桌面版终端（macOS / Linux）**文件名可点、链接带标签**；④ **Remote Control 能代答同进程 agent 队友的权限询问**；⑤ mod 侧新增 `$.process.open`（长驻子进程）与 `view.isScrolledBack`（判断全屏转录是否滚离底部），`claude plugin validate` 对 `bin/` 里带文件的插件给警告（claude.ai 拒收，`--strict` 判失败），自动压缩放弃时明说一行，Artifact 列表补「上次打开时间」；新增 `BASH_DEFAULT_BACKGROUND_TIMEOUT_MS`（只放宽 Agent SDK 与云会话后台命令时限）与 `CLAUDE_CODE_RETRY_WATCHDOG_MAX_SUBAGENT_MODEL_LIMIT_WAIT_MS`。修复集中在长尾卡顿：一次编辑改掉上千行会冻住（超长 diff 改显示行数、`ctrl+o` 看全文）、git 慢时退出 worktree 会话空等最多 10 分钟、`git status` 极慢的仓库里子代理与 `/clear` 首个请求各等 30 秒、HTTP MCP 变更通知曾让工具迟到最多 25 秒。依据：`releases/tags/v2.1.336`（12-03 20:16Z，`prerelease=false`）+ npm `latest`
+- **章节四 / Codex CLI**：旧值「最新 **0.173.0**（2026-12-02）」→ 新值「最新 **0.174.0**（2026-12-04）」，0.173.0 降为「前一版」。要点：① **云会话进终端**——`codex --cloud` 开 Cloud 对话、`codex resume --cloud` 重开，`--env <ENV_ID>` 选环境，终端记住每个项目选过的环境；② **Agent Command Center 把本地与已连接的 Cloud 任务并列**，开 `features.tui_workspace` 可在宽终端把任务列表停靠在全屏对话旁并拖拽调宽；③ **`/diff` 在聊天旁并排评审**，点文件引用整段高亮被引用的行区间，支持的终端可在回复里预览本地 Markdown 图片；④ **推理摘要可选 Auto / Concise / Detailed / None**（`/config` 的 Sessions，OpenAI 模型在终端默认 Auto）；⑤ 终端登录默认提供 **Google Cloud Vertex AI 与自定义网关**引导，兼容的 HTTPS 网关可从 `/models` 填出模型选择器；⑥ **`/status` 改成分页报告**（实时用量、限速、已确认权限，可复制单字段或整份）。修复：Cloud 断连后可补回漏掉的回复 / 保住草稿 / 等历史追上再发排队消息（自动重连失败按 `Ctrl+R`）、只读对话反复 resume 后仍保持限制、Linux / Windows 沙箱在目录经符号链接或 junction 可达时仍执行文件系统限制、`codex exec` 新对话遵循已配审批。依据：`releases/tags/rust-v0.174.0`（12-04 02:05Z，`prerelease=false`）+ npm `latest`（alpha 0.176.0-alpha.7 不写）
+- **章节七 / Antigravity App**：旧值「App 最新 **2.37.0**（2026-11-30）」→ 新值「App 最新 **2.38.0**（2026-12-03）」，2.37.0 降为「前一版」。要点：① **定时自动化可在同一对话里连续跑**（建 / 改自动化时在 Runs in 下拉选「Same conversation each run」或「New conversation each run」）；② 设置 → Account 新增 **Hide name and email**，投屏 / 直播时一并遮掉显示名、邮箱与头像；③ 消息框的**上下文与额度指示器**做成开关（设置 → Appearance 与 Advanced Settings，个人套餐默认可见、默认关闭）；④ **内置浏览器按站点管 cookie**（可列、单独删、一键清该账号全部内置浏览器数据），agent 打开的内置标签页默认静音、用户标签页在 agent 操作期间也自动静音；另放宽大文件附件的本地读取。12 项改进 + 22 项修复。CLI 仍为 **1.5.16**（本轮官方 changelog 的 `rel-cli-*` 最大版本未动）。依据：`antigravity.google/docs/changelog` 的 `rel-hub-2.38.0` 条目
+- **章节三 / Gemini 4 隐式缓存可落盘**：在 Google 行补一句「**12-04 起 Gemini 4 的隐式缓存可落盘**——被逐出的缓存前缀能存进加密 SSD 最多 12 小时以提高命中率，**不额外收存储费**（申请零数据保留 ZDR 的项目仍只用内存缓存）」。这是**价格相关的能力变化**（缓存命中率影响实际单价），故写入；12-03 的「对话中途改系统指令（Public Preview）」属 Interactions API 预览能力，未写入。依据：`ai.google.dev/gemini-api/docs/changelog`（December 4, 2026 / December 3, 2026 两条）
+- **与上次判断的出入（非纠错，属节奏）**：昨天记 Claude Code 最新为 2.1.335（12-03 00:17Z），今天 2.1.336 于**同一天 20:16Z** 发布——同一日历日内两版。日增量应取「当日最后一版」，判版本时不能只看日期。
+
+### 修复
+
+- 无（今日外链体检无新增死链；ch02 的 12-07 Hy4 preview 下线、12-10 DeepSeek 原厂直供下线均仍在未来，表述不变）
+
+### 工程
+
+- 外链体检 186 条：170 条 200；401 × 3（`api.deepseek.com` 三端点，无 Key 属正常）、403 × 10（zhihu × 5、`claude.ai`、`arena.ai`、`replit.com`、`producthunt`、`grok.com` 的 Cloudflare 盾）、429 × 1（`cursor.directory`）；2 条 `000` 单条复检：`volcengine.com/activity/codingplan` 复检 200，`bilibili.com/video/BV1xx411c7mD` 复检仍无响应
+- ⚠️ 待定：`chapter07` 第 200 行「AI IDE 对比评测」指向 `BV1xx411c7mD`，B 站 API 查得该 BV 对应 **aid=2「字幕君交流场所」**（2009 年的站点测试视频），并非评测内容，疑为占位 ID。无法确证正确替代，**本次未改**，留待维护者确认
+- 构建通过（1.63s）
+
 ## 2026-12-03 23:00 · 每日时效更新
 
 > 例行日增量：核对 12-02 之后的官方口径。今日两条**模型侧**实质变化分别出在 Google 与智谱：Google 12-01 把 **Gemini 4 Argon 列入弃用**（12-15 起 API 自动路由到 Carbon），12-02 又发了 **Gemini 4 Live / Live Translate**；智谱 **GLM-5.4 的按量 API 于 12-02 正式开放**，价格与 GLM-5.3 相同——此前连续十天写的「只走套餐、无公开单价」到期作废。工具侧只有 Claude Code 进一版（2.1.335）；OpenAI / Anthropic / DeepSeek / Kimi / 阿里 / MiniMax / 腾讯混元 / Mistral 均无模型变动。
