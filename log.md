@@ -4,6 +4,35 @@
 
 ---
 
+## 2026-12-05 23:00 · 每日时效更新
+
+> 例行日增量：核对 12-04 之后的官方口径。**模型侧今天动了两处，但都不在 changelog 里**——MiniMax **M4**（12-03）与阿里 **Qwen4-35B-A3B** 开源（12-03）都来自「模型清单页 / Legacy 表 / Hugging Face 官方组织」，四家 API changelog 本身全停更（OpenAI 12-03、Google 12-04、Anthropic 12-04 仅企业侧 File checks、DeepSeek 11-13）。工具侧各进一版：Claude Code 2.1.337、OpenClaw v2026.12.3。
+
+### 新增
+
+- **章节三 / MiniMax M4**：MiniMax 行由「M3.1 Flash 单档」改写为「**M4 旗舰 + M3.1 Flash 轻量 + M3 入 Legacy**」。旧值「**MiniMax M3.1 Flash**…另有音乐、语音、视频模型」→ 新值「**MiniMax M4**（2026-12-03 发布的**开源权重旗舰**，官方口径 **2.74T 总参、原生多模态、1M 上下文**，定位「算力受限下继续抬智能」、重点补长程编码；按量 **$0.80 / $3.10**、缓存读 $0.05）+ **M3.1 Flash**（不变，$0.15 / $0.60、缓存 $0.015）+ **M3 已移入 Legacy 并永久 5 折**（≤512K 输入 $0.30 / $1.20，>512K $0.60 / $2.40）」。同章模型速查表补 **MiniMax M4** 一行。依据：`platform.minimax.io/docs/release-notes`（Dec. 3, 2026 · MiniMax M4）+ `docs/guides/models-intro.md`（2.74T natively multimodal open-weight flagship、1M）+ `docs/pricing/overview.md`（主力表只剩 M4 与 M3.1-Flash，M3 整表挪进 Legacy Models 并标 Permanent 50% off）
+- **章节三 / Qwen4 开源首批落地**：阿里行旧值「**权重不开放**——官方只说「中小尺寸 Qwen4 将陆续开源」，截至 11-18 未落地」→ 新值「**旗舰权重仍不开放**，但中小尺寸已落地：**Qwen4-35B-A3B**（**2026-12-03** 以 Apache 2.0 发在 HF 的 Qwen 官方组织）——35B 总参 / 每步约 3B 激活（另有 20B n-gram embedding 与 2B MTP）、原生多模态、1M 上下文；托管版在 Qwen Cloud 以 `qwen4-35b-a3b` 提供，**$0.06 / $0.36**、隐式缓存 $0.003（输出 128K、思考态 256K）」。依据：HF `Qwen/Qwen4-35B-A3B` 模型卡（apache-2.0、参数构成、1M）+ `www.qwencloud.com/models/qwen4-35b-a3b`（定价与上下文）+ HF API 创建时间 2026-12-03T02:45Z
+- **章节二 / MiniMax 套餐更名 M Plan**：旧值「**MiniMax Token Plan**…Plus 49 / Max 119 / Ultra 469 元，仅 MiniMax 系列（**M3**、M2.7、图像、语音）」→ 新值「**MiniMax M Plan**（原 Token Plan）…四档 **Go / Explore / Build / Scale**，原 Plus / Max / Ultra 依次可升至 Go / Explore / Build、**Scale** 为新增更高档，**官方称升级后价格与语言模型额度不变**；模型为 **M4 + M3.1 Flash**（另有 H3 视频 / 图像、语音）；用量倍数 1× / 3× / 7.5× / 11.5×，Go–Build 档上 M4、图像、视频**只计周额度、不占 5 小时额度**；旧 Token Plan 可原价续费留任，**升级后不可回退**、历史折扣（无限额度、150% 周额度）不再适用」。连带在章首「命名迁移」提示里补一句。依据：`docs/m-plan/intro.md` + `docs/m-plan/token-plan-notice.md`（升级对照表、「your price and language model usage limits stay the same」）+ `minimax.io/m-plan`
+- **章节一 / OpenClaw v2026.12.3**：新增 `2026-12-05` 一行（12-05 02:39Z，`prerelease=false`）。三条：① **Talk 接上 Gemini 4**（对话可选 **Gemini 4 Live**，并可选「按摄像头看到的内容作答」，或选 **Gemini 4 Live Translate** 把对方语音直接译成设定语言；**Google Talk 默认模型未变**）；② **插件安装加闸**（被中断的安装在其能力获批前不许加载）；③ **模型故障转移不再重复跑命令**（工具调用卡住换备用模型、CLI 模型续不上再换一个、撞限速后不重跑已执行命令）。两条行为改动：`Stop` 只作用于正在跑的回合（无聊天来源也生效，并报告停了什么）；**部分重置改显式开关**（新库挡住整库重置时默认「取消」，无人值守须 `--allow-partial`）。修复集中在权限与连接、ACP / 长对话重开后的历史恢复、Slack 与飞书线程内追问落回同一会话、Windows 旧 npm 装的 Gateway 可被 `doctor` 救回。依据：`releases/tags/v2026.12.3`（body 未给 PR / 贡献者数，故不写规模口径）+ npm `dist-tags`（当日 `latest`=2026.12.3、`beta`=2026.12.6-beta.1、`extended-stable`=2026.10.34）
+
+### 变更
+
+- **章节四 / Claude Code**：旧值「最新 **2.1.336**（2026-12-03 20:16Z）」→ 新值「最新 **2.1.337**（2026-12-04 19:25Z）」，2.1.336 降为「前一版」。要点：① **终端内直接装插件**——`/plugin install <git address>`，粘贴 `git@` / `https://` / `owner/repo` 即装即用；② **技能可转后台**（Desktop、云会话与 Remote Control 支持，第三方 provider 除外；frontmatter 写 `background: false` 则强制留在对话里）；③ **钩子能分辨 MCP 服务器是否内置**——服务器详情新增 `built_in`（Claude Desktop 会给会跑命令、能控电脑的自家服务器打标记）；④ mod 侧补 `overflowY="scroll"`、`ui.key` 无修饰键组合、`Progress` 转圈、`Button` 里塞 `Box`/`Image` 拼图片卡、Markdown 文件路径可点。修复：**压缩后丢 git 分支与状态**、多行命令复制到 shell 模式带缩进跑错、**高亮关闭时上千小 hunk 的长 diff 冻住**、fork 仍在开的会话后 `/loop` **跑两遍**、`git color.ui=always` 时 `/diff` 显示「No diff content」、`--allowedTools`/`--tools` 留旧工具名或裸 `*` 致启动失败（2.1.333 回归）。依据：`releases/tags/v2.1.337`（12-04 19:25Z，`prerelease=false`）+ npm `latest`
+- **章节二 / 腾讯云通用线模型库**：旧值「…**MiniMax-M3.1-Flash**、MiMo-V2.6-Flash、Hy4 系等」→ 新值「…**MiniMax-M4** / M3.1-Flash、MiMo-V2.6-Flash、**Step 5**、Hy4 系等」；Hy 线补 **Hy3（2026-12-30 下线）**；选型建议里「覆盖 …MiniMax-M3」改为「MiniMax-M4 / M3.1-Flash」。依据：`cloud.tencent.com.cn/document/product/1823/130060`（最近更新 2026-12-04 21:02；通用线 Model ID 表已新增 `minimax-m4` 与 `step-5`，Hy 线写明 Hy3 12-30 下线）
+- **与上次判断的出入（方法性纠错）**：12-04 判「模型侧第五天静止」，今天证明**「静止」这个结论只覆盖 changelog**。M4 与 Qwen4 开源都发生在 12-03，当天 changelog 里一行都没有：M4 只出现在 `release-notes` 的日期目录与 `models-intro` 表，Qwen4 只出现在 HF 官方组织与 Qwen Cloud 模型页。今后每天除四家 changelog 外，必须扫**模型清单 / Legacy 表 / 官方 HF 组织**——否则「开源权重」「主力档换代」这类不发新闻的变化会连续漏掉。
+
+### 修复
+
+- 无新增死链。ch02 的 12-07 Hy4 preview、12-10 DeepSeek 原厂直供下线仍在未来，表述不变；新增的 **12-30 Hy3 下线**按「将于」写法记入。
+
+### 工程
+
+- 外链体检 186 条：171 条 200；401 × 3（`api.deepseek.com` 三端点无 Key）、403 × 8（zhihu × 5、`claude.ai`、`arena.ai`、`replit.com`、`producthunt`、`grok.com` 盾）、429 × 1（`cursor.directory`）、307 × 1（`platform.minimax.io` 为 Next.js 客户端跳转，页面可正常打开，保留）
+- ⚠️ 发现但未写入：**OpenCode 有 v2.x 发布线**（`anomalyco/opencode` 12-04 发 v2.4.5），但 npm `opencode-ai` 的 `latest` 仍是 1.19.6、正文也未标版本号，两条通道关系无法确证，按「不确证不写」处理
+- 聚合稿陷阱复现：多份 12-05 日报称 M4、Qwen4 开源「今日发布」，官方日期均为 **12-03**——一律按官方日期写，不跟聚合稿的「今日」
+- 环境：开工时 7 个文件带未提交 star 改动（周更残留），stash 后作业，完成后还原为未提交状态，未纳入本次提交
+- 构建通过（1.64s）
+
 ## 2026-12-04 23:00 · 每日时效更新
 
 > 例行日增量：核对 12-03 之后的官方口径。**模型侧第五天静止**——OpenAI changelog 仍停 12-03 的 Health alerts（可观测性，非模型）、Google 12-04 只加了「隐式缓存可落盘」这一条能力（无新档、无改价）、Anthropic 12-03 发的是 Terraform provider beta（非模型）、DeepSeek 停 11-13、智谱定价页与模型清单无变、Kimi / 阿里 / MiniMax 均无变。今日实质变化全在**工具侧，且都是当日新版本**：Claude Code 一天内连发两版、Codex 进 0.174.0、OpenClaw 出补丁版 2026.12.2、Antigravity App 到 2.38.0。
