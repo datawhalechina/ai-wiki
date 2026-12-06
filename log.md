@@ -4,6 +4,22 @@
 
 ---
 
+## 2026-12-06 20:30 · 每周 star 专项刷新
+
+> 例行周增量，只刷 star 数字，不动版本号 / 价格 / 模型清单。
+
+### 工程
+
+- `scripts/update_stars.sh --apply` 刷新 **42 处 / 9 个文件**（ch01、ch04、ch05、ch06、ch07、ch08、ch09、ch10、ch12），清单 **51 条 / 41 个仓库**，`--check` 全绿（51 条已是最新，退出码 0）
+- 涨幅最大三家：**`anthropics/skills` 198.7K → 205.0K**、**`deepseek-ai/deepseek-harness` 285.4K → 291.4K**、**`nousresearch/hermes-agent` 265.3K → 268.7K**；旗舰 `openclaw/openclaw` 395.0K → 395.7K
+- ⚠️ **`microsoft/agent-framework` 从 404 变成 200，但 `stargazers_count` 只有 179**（仓库今日仍有 push、描述与原仓库一致，疑为公开可见性刚切换、星数被重置）。页面写 14.7K，写 179 会把数字降到 1%，属不可自动采纳 → 本周**把该条目从清单中注释停用**，页面数字与「链接改指 Learn 文档」的说明均不动；文件内留了复查条件（star ≥ 10000 或官方说明后去掉注释即恢复）
+- 清单调整：**新增 `generalaction/emdash`**（ch07 IDE/ADE 表 5.8K → 6.3K）。该行与第 203 行同名链接重名，片段用 `generalaction/emdash)** | 开源` 保证行级唯一；**Warp 那处「2026-04-28 开源核心产品（65K star）」是开源时快照，按脚本既有约定不入清单**
+- 四舍五入边界抖动一次：`anthropics/skills` 实测 204,95x，`--apply` 记 205.0K、`--check` 一度报 204.9K，再 `--apply` 一次收敛（脚本未改）
+- 环境：开工时 7 个文件带未提交 star 改动（11-29 本周更残留），先 stash 再 `git pull --rebase`，本次以实测值重写后该 stash 已无内容需要 → 予以丢弃
+- `npm run build` 通过（VitePress 1.6.4，1.82s）
+
+---
+
 ## 2026-12-05 23:00 · 每日时效更新
 
 > 例行日增量：核对 12-04 之后的官方口径。**模型侧今天动了两处，但都不在 changelog 里**——MiniMax **M4**（12-03）与阿里 **Qwen4-35B-A3B** 开源（12-03）都来自「模型清单页 / Legacy 表 / Hugging Face 官方组织」，四家 API changelog 本身全停更（OpenAI 12-03、Google 12-04、Anthropic 12-04 仅企业侧 File checks、DeepSeek 11-13）。工具侧各进一版：Claude Code 2.1.337、OpenClaw v2026.12.3。

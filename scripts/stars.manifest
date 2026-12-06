@@ -64,10 +64,19 @@ PrefectHQ/fastmcp::docs/chapter06/06-mcp.md::PrefectHQ/fastmcp::热门 MCP 服�
 n8n-io/n8n::docs/chapter06/06-mcp.md::n8n-io/n8n::热门 MCP 服务器
 punkpeye/awesome-mcp-servers::docs/chapter06/06-mcp.md::punkpeye/awesome-mcp-servers::延伸阅读
 
+# ── 章节七：IDE / ADE ───────────────────────────────────────────────────────
+# Emdash 是当前值（非开源快照）；片段带「| 开源」以区分第 203 行同名链接（该行无 star）
+generalaction/emdash::docs/chapter07/07-ide-tools.md::generalaction/emdash)** | 开源::IDE / ADE 表
+# ⚠️ Warp 那处「2026-04-28 开源核心产品（65K star）」是开源时快照，故意不入清单
+
 # ── 章节八：Agent 框架 ──────────────────────────────────────────────────────
 anthropics/claude-code::docs/chapter08/08-agent-frameworks.md::code.claude.com/docs/zh-CN/overview::主流框架表
 nousresearch/hermes-agent::docs/chapter08/08-agent-frameworks.md::nousresearch/hermes-agent::主流框架表
-microsoft/agent-framework::docs/chapter08/08-agent-frameworks.md::microsoft/agent-framework::主流框架表
+# ⏸ 2026-12-06 停用：该路径 11-20 起 404，12-06 恢复 200 但 stargazers_count 仅 179
+#   （仓库今日仍有 push、描述与原仓库一致，疑为公开可见性刚切换，星数被重置）。
+#   页面现写 14.7K，写 179 会把数字降到 1%，属不可自动采纳。复查条件：star ≥ 10000
+#   或官方给出说明；确认后去掉本行注释即恢复每周刷新。
+# microsoft/agent-framework::docs/chapter08/08-agent-frameworks.md::microsoft/agent-framework::主流框架表
 
 # ── 章节九：RAG 框架 ────────────────────────────────────────────────────────
 microsoft/graphrag::docs/chapter09/09-rag-frameworks.md::microsoft/graphrag::GraphRAG 方向
