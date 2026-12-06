@@ -4,6 +4,31 @@
 
 ---
 
+## 2026-12-06 23:00 · 每日时效更新
+
+> 例行日增量：核对 12-05 之后的官方口径。周六日各家 API 侧几乎全静——OpenAI、Anthropic、Google、DeepSeek 的 changelog 全部停在 12-04，MiniMax 发布记录停在 12-03，Codex 只有 alpha 迭代。唯一实质变化在 LTS 线：OpenClaw `extended-stable` 的 **2026.10.35**。
+
+### 新增
+
+- **章节一 / OpenClaw extended-stable 2026.10.35**：时间线新增 `2026-12-06` 一行（12-06 00:11Z，`prerelease=false`，**接替 11-26 的 2026.10.34**；官方口径 **272 个 in-range PR**，范围 `v2026.10.34` 至 `de59408`）。官方定位「这一版聚焦稳定性与安全修复，而非新功能」，五组 Highlight 均为可靠性线：① Doctor 在更新中途校验时不再重启 Gateway、改过协议或走 Tailscale Serve / Funnel 的健康实例也能通过校验；② 子代理结果回来时保留用户已选模型、排队的 Codex 追问走订阅通道、ACP 断连后补回完整回复；③ WhatsApp 在老客户端退役时保持连接、Slack 纯文本线程回复能投递到跑着的回合、Telegram 恢复 ACP 实时回复；④ `/model` 可切到已发现的 native 模型、目录刷新时续期将过期的 OpenAI 登录、单 provider 配置不全时目录仍可用；⑤ 控制台 UI 三处（加载中发消息不卡空闲会话、空闲标签页不反复拉模型、重载前提示未保存编辑）。修复里记了 **agent 进度播报的安全加固**、Gateway 崩溃上报与保留数据库续启、孤儿 Gateway / Codex 进程清理、**Bedrock 上的长 Claude 会话**、Chat Completions 空工具列表、Ollama 命名空间与图像保留、飞书长消息期间 Gateway 保持响应、WSL2 Chrome 下载、记忆大导入时 wiki 搜索。分发只含核心 npm 包与 Gateway Docker 镜像，**不含原生应用**。依据：`releases/tags/v2026.10.35`（`published_at` 2026-12-06T00:11:19Z、正文「gateway-only `extended-stable` release」+ 完整贡献记录段）+ npm `dist-tags`（当日 `latest`=2026.12.3、`beta`=2026.12.6-beta.1、`extended-stable`=2026.10.35）
+
+### 变更
+
+- **章节一 / LTS 接替标记同步三处**：11-26 的 2026.10.34 行补「12-06 由 2026.10.35 接替」；12-03 的 v2026.12.2 行尾「同期 extended-stable 仍为 2026.10.34」补「（12-06 由 2026.10.35 接替）」保留当时态；09-19 行的渠道总结「现 extended-stable 为 2026.10.34」→「**2026.10.35**」，接替链补「12-06 由 2026.10.35 接班」。依据同上；三处均按既有「旧行标注被接替、总结行只留当前值」的写法处理
+
+### 修复
+
+- 无。今日未发现需要订正的事实错误
+
+### 工程
+
+- 外链体检 **187 条**：200 共 166 条；403×8（zhihu×5、claude.ai、grok.com 的 Cloudflare 盾、replit、producthunt）、429×1（cursor.directory）、521×1（CSDN 反爬）、401×3（`api.deepseek.com` 三处，无 Key 的预期值）、307×1（`platform.minimax.io` 客户端跳转，浏览器可开）；`devin.ai/desktop`、`jina.ai`、`ragflow.io`、`api.deepseek.com` 四条并发期 `URLError`，单条复检分别 200 / 200 / 200 / 401，**无死链**
+- 提取脚本会把反引号并进 URL（`api.deepseek.com/anthropic\`` 等 5 条），按老规矩脱反引号后不计入死链
+- `npm run build` 通过（VitePress 1.6.4）
+- 未跑 `update_stars.sh`、未核任何 star 数字（star 由周日 20:30 的独立任务负责，本条日志与之无重叠）
+
+---
+
 ## 2026-12-06 20:30 · 每周 star 专项刷新
 
 > 例行周增量，只刷 star 数字，不动版本号 / 价格 / 模型清单。
