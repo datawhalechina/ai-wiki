@@ -4,6 +4,34 @@
 
 ---
 
+## 2026-12-07 23:00 · 每日时效更新
+
+> 例行日增量：核对 12-06 之后的官方口径。模型侧连续第六天静止——OpenAI、Anthropic、Google 三家 changelog 均停 12-04，DeepSeek 停 11-13，智谱 / Kimi / 阿里 / MiniMax 无新条目。实质变化两处：OpenClaw 主线发 **v2026.12.4**；腾讯云 Token Plan 通用线模型库按官方 12-04 版帮助文档**补列**（本书此前停在 12-02 口径）。
+
+### 新增
+
+- **章节一 / OpenClaw v2026.12.4**：时间线新增 `2026-12-07` 一行（12-07 00:27Z，`prerelease=false`；官方口径 **161 个 in-range PR**、未给贡献者数，另注基线剔除 v2026.12.3 的 1 个 PR #211718；当日 npm `latest`=2026.12.4、`beta`=2026.12.6-beta.2、`extended-stable`=2026.10.35）。八条 Highlight 全在可靠性与权限边界：① 共享会话重启恢复收紧（原请求者未保存 + 他人已加入时，中断的工作不再以属主权限续跑）；② 模型权限扩到 Talk / 转写 / 媒体生成；③ 重启保留已受理的追问与子结果；④ 仓库型任务可下发到配对设备与云 worker（先检出指定分支 / tag / commit）；⑤ Gateway 证书续期不断连；⑥ Claude / Codex 的 ACP 会话更稳；⑦ 分设的 Ollama 对话 / 视觉服务器按配置生效；⑧ Linux 重装保留 Gateway 设置。Changes 段记 **WebChat Send now**、媒体模型列表改为示例制、**捆绑 Codex app-server 升至 0.174.0**。依据：`releases/tags/v2026.12.4` 正文 + npm `dist-tags`
+- **章节二 / 腾讯云通用线模型库补列**：按 `cloud.tencent.com.cn/document/product/1823/130060`（最近更新 2026-12-04 21:02）在「模型」列补 **Auto**（`tc-code-latest` 智能路由）、**GLM-5.3-Flash**、**MiniMax-M3**、**DeepSeek-V4.1-Flash-1017 原厂直供**（`deepseek/deepseek-flash`），并给 **Kimi K2.7 Code** 标注 **2027-01-07 下线**
+
+### 变更
+
+- **章节一 / 12-05 的 v2026.12.3 行补接替标记**：「官方未给 PR / 贡献者数」后加「12-07 由 2026.12.4 接替」，「截至当日 npm latest 指向该版」保留当时态。按既有「旧行标注被接替、时点表述不进历史」的写法
+- **章节二 / 「DeepSeek 原厂直供 12-10 下线」加边界说明**：原文只说两档原厂直供将下线，易被读成「原厂直供整线消失」；按官方模型表补「下线只覆盖旧的 V4 原厂直供 ID，`deepseek/deepseek-flash`（对应 V4.1-Flash-1017）未给下线日」
+- **章节二 / 章头核查日期 2026-12-02 → 2026-12-07**：注明「阿里云、腾讯云两行按当日官方帮助文档重核：档位价未变，腾讯云通用线模型库按 12-04 版文档补列」
+
+### 修复
+
+- 无。今日未发现需要订正的事实错误
+
+### 工程
+
+- 外链体检 **186 条**：200 共 170 条；403×10（zhihu×5、arena.ai、claude.ai、grok.com 的 Cloudflare 盾、replit、producthunt）、401×3（`api.deepseek.com` 三处，无 Key 的预期值）、429×1（cursor.directory）、521×1（CSDN 反爬）、307×1（`platform.minimax.io` 客户端跳转）；**无死链**。今日改动未引入新外链
+- `npm run build` 通过（VitePress 1.6.4，1.83s）
+- 未跑 `update_stars.sh`、未核任何 star 数字（star 由周日 20:30 的独立任务负责）
+- 备注：`docs/public/ai-wiki-project-simple.png` 属约定不入库文件，出现于 `git status` 属预期，未纳入提交
+
+---
+
 ## 2026-12-06 23:00 · 每日时效更新
 
 > 例行日增量：核对 12-05 之后的官方口径。周六日各家 API 侧几乎全静——OpenAI、Anthropic、Google、DeepSeek 的 changelog 全部停在 12-04，MiniMax 发布记录停在 12-03，Codex 只有 alpha 迭代。唯一实质变化在 LTS 线：OpenClaw `extended-stable` 的 **2026.10.35**。
