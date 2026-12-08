@@ -4,6 +4,36 @@
 
 ---
 
+## 2026-12-08 23:00 · 每日时效更新
+
+> 例行日增量：核对 12-07 之后的官方口径。模型侧连续第七天静止（OpenAI 仅 12-06 的 Java SDK 5.0，Anthropic 停 12-04，Google 停 12-04，DeepSeek 停 11-13，智谱无 GLM-5.5、Kimi 仍 K3.1 Pro、MiniMax 停 12-03、阿里百炼无 qwen4.1 档）。今天的实质变化全在客户端与订阅侧：OpenClaw 主线发 **v2026.12.5**、Claude Code 出 **2.1.339**、Antigravity App **2.39.0**、ZCode **4.2.0**；另**订正**阿里云 Token Plan 新客限时价的截止日。
+
+### 新增
+
+- **章节一 / OpenClaw v2026.12.5**：时间线新增 `2026-12-08` 一行（12-08 10:31Z，`prerelease=false`；官方口径 **58 个 in-range PR**、未给贡献者数，另注基线剔除 v2026.12.4 的 1 个 PR #200801；当日 npm `latest`=2026.12.5、`beta`=2026.12.6-beta.3、`extended-stable`=2026.10.35）。八条 Highlight 仍是可靠性与权限边界：① Gateway 证书续期继续用上一张可用证书（承接 12.4 同名改动的加强版）；② 工具权限跟随会话（直连 Gateway 请求 / MCP Apps / ACP agent / 电话工具，需沙箱的会话不上配对设备）；③ WhatsApp 遵守会话与发送者限额，**agent 表情回应不能用于批准请求**；④ 重置会话即撤销公开分享；⑤ Claude CLI 超时不再回退换模型重跑已起过的工具；⑥ macOS Gateway 可从卡死的关闭阶段重启；⑦ Linux 从第二个 npm prefix 重装不再停掉活跃 Gateway；⑧ 长会话上下文引擎保持活跃回合可见并可在工具调用之间请求压缩。修复段记飞书评论命令绑定发送者、**量化版 DeepSeek V4.1 Flash 在工具调用间保留推理**、Responses replay 工具结果与原调用配对、Google Code Mode 首轮即可用。依据：`releases/tags/v2026.12.5` 正文 + npm `dist-tags`
+- **章节四 / Claude Code 2.1.339 条目**：`2.1.337 → 2.1.339`（2.1.339 于 2026-12-07 21:23Z 发布，**跳过 2.1.338**；GitHub 已标 Latest，而截至 12-08 23:00 npm `latest` 仍停在 2.1.337，故正文注明通道位移）。要点：Haiku 5.5 进 `/model`（Bedrock / Vertex / Foundry 亦可选）、换账号 / 换组织继续对话前弹窗（含 `CLAUDE_CODE_DISABLE_ACCOUNT_DIALOG=1`）、Code Mode 接上 Remote Control / `/background` / `/fork` 并可看运行中命令实时输出、**auto 模式内置安全检查即将下线**的警告、mod 侧 `$.model.complete` / `$.model.stream` 补 messages / tools / `from`。修复段记 worktree 被误删、CRLF / LF 混排被整体改写、resume 后首条消息发两次并计两次用量、`/btw` 后整段对话重新计费（改为跟 `promptCacheTtl`）、权限提示里中日韩文字丢失、Ctrl+C / Ctrl+D 在权限提示内失效
+- **章节七 / Antigravity App 2.39.0**：`2.38.0 → 2.39.0`（2026-12-08，23 项改进 + 21 项修复）。五个主线：① 本地会话可分叉（Fork in Current Folder / Fork in New Git Worktree，带 Forked from 横幅可并排比较）；② 个人 Google 账号可填自己的 Gemini API Key，本地对话与 commit message 生成走 Gemini Developer API；③ 权限预设收敛——Default 与 Request Review 合并为默认 Request Review，与 Auto、Turbo 并列；④ 左侧栏改版（按状态分组、Pinned、统一 Customize Sidebar）+ Settings Search（`Option+Cmd+,`）；⑤ 远程会话 Move to Project 与侧栏拖拽、Agent Plugins 1.1.0、内置浏览器 Save Image、OpenTelemetry 导出、企业 MCP Store 白名单。依据：`antigravity.google/docs/changelog/` 的 `id="rel-hub-2.39.0"` 段落
+- **章节七 / ZCode 4.2.0**：`4.1.2 → 4.2.0`（2026-12-08）。新功能：加油包购买、**Google 官方接口支持并可配置 Gemini 4 参数**、**MiniMax M4 与 TokenHub 聚合入口**、本应用打开的文件加入当前会话并直接预览图片、子代理重名就地提示。修复段记 agent 输出 / 思考陷入重复、Windows 卸载与更新前先校验清单（不再误删用户文件）、数据迁移可恢复、**默认模式改记忆文件前先确认**、**工作流脚本只能执行已声明命令**、附件上限 8 → 10。依据：`zcode.z.ai/changelog` 的 v4.2.0 条目
+
+### 变更
+
+- **章节一 / 12-07 的 v2026.12.4 行补接替标记**：加「12-08 由 2026.12.5 接替」，沿既有「旧行标注被接替、时点表述不进历史」的写法
+- **章节二 / 阿里云 Token Plan 新客限时价截止日改写**：原文写「Lite 19.5 / Essential 39.5 已于 2026-11-30 23:59 结束（帮助文档仍并排展示…新订阅按 39 / 79 元计）」，改为「官方 **12-08 版**帮助文档把有效期改写成**至 2027-01-01 00:00:00（UTC+8）**（12-02 版仍写 11-30 23:59 截止，属活动续期；仅同一用户名下全部账号都没买过 Token Plan 个人版时可享）」。依据：`help.aliyun.com/zh/model-studio/token-plan-personal-overview`（页面更新时间 2026-12-08）原文「新用户限时价有效期至 2027 年 1 月 1 日 00:00:00（UTC+8）」
+- **章节二 / 章头核查日期 2026-12-07 → 2026-12-08**：注明阿里云 Token Plan 行按当日更新文档重核（档位价未变、新客价截止日变更），腾讯云仍为 12-04 版文档、档位价与模型库无变
+
+### 修复
+
+- **订正「阿里云新客价已结束」的误判**：12-02 看到帮助文档并排展示 19.5 / 39.5 与「至 11-30 23:59:59」，据此判定活动已过期并写进正文；12-08 版文档把同一活动的有效期改成 2027-01-01，说明**该活动是续期而非终止**。教训：促销截止日应写「页面当日怎么写」，不要写成「活动已结束」这类结论式判断——续期后它立刻变假
+
+### 工程
+
+- 外链体检 **187 条**：200 共 169 条；403×10（zhihu×5、arena.ai、claude.ai、grok.com 的 Cloudflare 盾、replit、producthunt）、401×3（`api.deepseek.com` 三处，无 Key 的预期值）、429×1（cursor.directory）、521×1（CSDN 反爬）、307×1（`platform.minimax.io` 客户端跳转）；1 条 `000`（火山引擎控制台）单条复检 200，另 1 条 `000` 是抓取正则截断出的伪 URL。**无死链**，今日改动未引入新外链
+- `npm run build` 通过（VitePress 1.6.4，1.68s）
+- 未跑 `update_stars.sh`、未核任何 star 数字（star 由周日 20:30 的独立任务负责）
+- 备注：`docs/public/ai-wiki-project-simple.png` 属约定不入库文件，出现于 `git status` 属预期，未纳入提交
+
+---
+
 ## 2026-12-07 23:00 · 每日时效更新
 
 > 例行日增量：核对 12-06 之后的官方口径。模型侧连续第六天静止——OpenAI、Anthropic、Google 三家 changelog 均停 12-04，DeepSeek 停 11-13，智谱 / Kimi / 阿里 / MiniMax 无新条目。实质变化两处：OpenClaw 主线发 **v2026.12.4**；腾讯云 Token Plan 通用线模型库按官方 12-04 版帮助文档**补列**（本书此前停在 12-02 口径）。
