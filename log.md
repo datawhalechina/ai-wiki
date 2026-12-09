@@ -4,6 +4,33 @@
 
 ---
 
+## 2026-12-09 23:00 · 每日时效更新
+
+> 例行日增量：核对 12-08 之后的官方口径。模型侧连续第八天静止（OpenAI changelog 仍停 12-06 的 Java SDK 5.0，Anthropic 12-08 只有 Centralized Management 出 beta 与 workload authorization grants beta、无模型档变动，Google 12-08 只发图像模型 `gemini-nano-banana-3` GA 与 Lyria RealTime 12-15 弃用、不在本章范围，DeepSeek 停 11-13，智谱定价页仍止于 GLM-5.4，Kimi 仍 K3.1 Pro，Mistral 仍 Large 4）。实质变化全在客户端、Claw 生态与订阅形态：OpenClaw 主线发 **v2026.12.6**、Claude Code **2.1.340**、Codex CLI **0.175.0**；Grok Build（原 Cursor）补 12-07 的**多人 Cloud Agents**；阿里云 Token Plan **团队版坐席价**补入第二章。
+
+### 新增
+
+- **章节一 / OpenClaw v2026.12.6**：时间线新增 `2026-12-09` 一行（12-09 05:44Z，`prerelease=false`）。官方口径 **3,422 个 PR / 127 个直接提交 / 217 位贡献者 / 5,134 个 commit**，当期 npm `latest` 与 `beta` 同时指向该版、`extended-stable` 仍为 2026.10.35。六条要点：① **Claude CLI 边跑边收图**（回合进行中的图含纯图消息当场送达，装了 `before_agent_run` 钩子或不允许插话时才排队）；② **Claude 提示缓存回补**——Anthropic / Bedrock 回放把 think 块留在早前工具调用之前（Haiku 4.5 / Sonnet 4.5 / Opus 4.1 / 3.x），`anthropicModelDropThinkingBlocks` 仍接受但已不生效；③ `openclaw status` 按需读 access token 显示 Claude CLI 订阅用量（不复制、不刷新 refresh token）；④ 记忆 / 知识库——Knowledge 可从邮件学、检索覆盖更多 embedding 路线、不可信写入仍打标记；⑤ **会话邀请扩到 Gateway 已知用户**（`read` / `suggest` / `send` 三档，`sessions.others: "invited"` 与 `maxInvitedAccess` 收口上限，受邀方限制贯穿排队输入 / 定时任务 / 子会话 / 重启，审批回到创建者）；⑥ 入门与排障（macOS 欢迎页选本地 / 远程、AI 登录与本地模型并成一个选择器、`explain error:` 与 `openclaw setup --explain-error` 离线给建议）。依据：`releases/tags/v2026.12.6` 正文 + `CHANGELOG/2026.12.6.md` + npm `dist-tags`
+- **章节四 / Claude Code 2.1.340**：`2.1.339 → 2.1.340`（2026-12-08 22:05Z；GitHub 已标 Latest，npm `latest` 仍 2.1.337、`next` 到 2.1.340，正文注明通道位移）。要点：托管设置新增 `lockedEffortLevel`（管理员锁死组织 effort 档）、Vertex AI 组织改走 Google 登录（Bedrock / Vertex / Foundry 补回 `/logout`）、Gateway 新增 `managed.require_loaded_settings` 与审计补登录者 / IP / UA、Claude Desktop 12-17 弃用的四项设置（如 `chatTabEnabled`）提前告警。修复段记 **2.1.339 的回归「部分插件被一次升级关掉」**、连粘两次丢内容与非英文字符乱码、Code Mode 抢答权限提示且读写文件 20 秒即中断（放宽到 5 分钟）、`pkill` / `kill` 带崩桌面端或自身会话、`~/.claude.json` 非法值致崩溃。依据：`releases/tags/v2.1.340` 正文 + npm `dist-tags`
+- **章节四 / Codex CLI 0.175.0**：`0.174.0 → 0.175.0`（12-09 01:53Z）。① **Cloud 任务进脚本**：`codex exec --cloud` 非交互跑云任务 / 续 Cloud 线程 / JSON 流式输出，**移除 `codex cloud` 与 `codex apply`**；② `/diff` 覆盖整个工作树（staged / unstaged / untracked、子目录亦可）；③ `tui.max_conversation_width` 限宽；④ `/status` 显示自定义 provider 上报的限速；⑤ Unicode 快捷键与插件 `hooks` 声明。**破坏性变更**：`-c` / `--config` 废弃、只留旧配置键。依据：`releases/tag/rust-v0.175.0` 正文
+- **章节七 / Grok Build（原 Cursor）多人 Cloud Agents**：补 12-07 changelog「Multiplayer Agents Everywhere you Work」——Slack / Teams @Build、GitHub PR @cursor 即可让同事补上下文与掌舵；agent 以**团队服务账号**运行、按掌舵者的 auth / 归属 / 计费，个人密钥与文件不挂上云 VM；行为变化两条（不再加载个人 secrets / 文件 / skills、共享追问须开 Team Followups）。依据：`cursor.com/changelog` 的 Dec 7, 2026 条目
+- **章节二 / 阿里云 Token Plan 团队版坐席价**：标准 ¥150 / 高级 ¥550 / 尊享 ¥1,298 每坐席每月（各含 2.5 万 / 10 万 / 25 万 Credits/坐席/月），共享用量包 ¥5,000 / 62.5 万 Credits（有效期 1 个月、到期清零），仅华北2（北京）可用、不支持降配。依据：`help.aliyun.com/zh/model-studio/token-plan-quickstart`（页面更新时间 2026-12-09 14:27）与概览页「个人版或团队版」双处互证
+
+### 变更
+
+- **章节一 / 12-08 的 v2026.12.5 行补接替标记**：加「12-09 由 2026.12.6 接替」，沿既有「旧行标注被接替、时点表述不进历史」的写法
+- **章节四 / Claude Code 与 Codex 的旧版条目降格**：原「最新 2.1.339」「最新 0.174.0」改为「前一版 2.1.339」「前一版 0.174.0」，历史正文保留
+- **章节二 / 章头核查日期 2026-12-08 → 2026-12-09**：注明阿里云个人档位价未变、新客价截止日仍为 2027-01-01，另记团队版坐席价；腾讯云仍为 12-04 版文档、档位价与模型库无变
+
+### 工程
+
+- 外链体检 **186 条**：200 共 169 条（含 2 条首轮 `000` 的单条复检结果——`developers.openai.com/api/docs`、`platform.openai.com/docs/guides/embeddings/`）；403×10（zhihu×5、arena.ai、claude.ai、grok.com 的 Cloudflare 盾、replit、producthunt）、401×3（`api.deepseek.com` 三个入口，无 Key 的预期值）、429×1（cursor.directory）、521×1（CSDN 反爬）、301×1（`ai.google.dev/gemini-api`）、307×1（`platform.minimax.io` 客户端跳转）。**无死链**；今日新增的官方链接（Token Plan 团队版、cursor.com/changelog）均 200
+- `npm run build` 通过（VitePress 1.6.4，1.73s）
+- 未跑 `update_stars.sh`、未核任何 star 数字（star 由周日 20:30 的独立任务负责）
+- 备注：`docs/public/ai-wiki-project-simple.png` 属约定不入库文件，出现于 `git status` 属预期，未纳入提交
+
+---
+
 ## 2026-12-08 23:00 · 每日时效更新
 
 > 例行日增量：核对 12-07 之后的官方口径。模型侧连续第七天静止（OpenAI 仅 12-06 的 Java SDK 5.0，Anthropic 停 12-04，Google 停 12-04，DeepSeek 停 11-13，智谱无 GLM-5.5、Kimi 仍 K3.1 Pro、MiniMax 停 12-03、阿里百炼无 qwen4.1 档）。今天的实质变化全在客户端与订阅侧：OpenClaw 主线发 **v2026.12.5**、Claude Code 出 **2.1.339**、Antigravity App **2.39.0**、ZCode **4.2.0**；另**订正**阿里云 Token Plan 新客限时价的截止日。
