@@ -4,6 +4,37 @@
 
 ---
 
+## 2026-12-11 23:00 · 每日时效更新
+
+> 例行日增量：核对 12-10 之后的官方口径。**模型侧连续第十天静止**——OpenAI changelog 仍停 12-06，Anthropic 12-10 只有 Admin API 的项目标签（beta）与 Messages Batch 的 OpenTelemetry span（无模型档），DeepSeek 停 11-13，智谱仍止于 GLM-5.4，Kimi 仍 K3.1 Pro、Mistral 仍 Large 4、MiniMax 仍 M4 / M3.1 Flash。Google 有两批动作但都不在主表：12-10 发 **Gemini Transcribe 1 / Transcribe Live 1**（音频转写线，本章未列）、**`gemini-omni-1.1-flash` 弃用并路由到 1.2**（本书只在世界模型一节提到 Omni，无独立模型行）；12-11 公布**Gemini 4 缓存写入计费变更**，这条写进了本章的价格注释。实质变化集中在客户端与 Claw 生态：OpenClaw **v2026.12.8**、Claude Code **2.1.345**、Codex CLI **0.177.1**（15 小时内连发四版）。
+
+### 新增
+
+- **章节一 / OpenClaw v2026.12.8**：时间线新增 `2026-12-11` 一行（12-10 21:49Z = 北京时间 12-11 05:49）。官方口径 **115 个 PR / 29 个直接提交 / 37 位贡献者 / 150 个 commit**，定位「原生 App、更新、模型与 Web UI 的可靠性与稳定性」，当期 npm `latest` 指向该版、`beta` 为 2026.12.9-beta.3、`extended-stable` 仍为 2026.10.35。六条要点：① **Control UI 不再整页卡死**（升 stable Solid 2.0.5，修聊天标签页吃满 CPU 并掉 Gateway 连接；重连时正在保存的附件不再丢；缺 token 提示改指 `openclaw dashboard`）；② **升级链路**（Linux npm 壳升级在 Gateway 持启动维护租约期间由 Doctor 等待、老 CLI 的退役 heartbeat 设置自动迁移、Windows 备份不再因 Codex runtime 持有 `codex-home/.sqlite-maintenance.lock` 报 `EBUSY`）；③ **安全三条硬变化**（Gateway 助手媒体与元数据读取**拒收 `?token=` 查询串凭证**、`/pair` 与 `/pair qr` 要求 `operator.admin`、可信代理含 `@` 的身份改为大小写不敏感）；④ **模型侧**（Gemini 原生 GenerateContent / Vertex / Interactions 在 deferred 工具调用上不再剥掉 open-record schema，此前会传空参数或报 `MALFORMED_FUNCTION_CALL`；已完成回合的 Codex app-server 历史及时释放）；⑤ **自动化**（经 Code Mode `agents.run()` 收子结果并以 `NO_REPLY` 收尾时不再把子代理原话当运行摘要发出；cron 提醒迟到超 3 小时不再播报到聊天）；⑥ **原生 App 与内存**（iOS 断连后不再接力排后台刷新、缩略图与首帧成对复用、图片尺寸与 @ 头像缓存加上限；Gateway 会话发现与 cron 列表过滤改结构化尺寸估算）。依据：`releases/tags/v2026.12.8` 正文 + `CHANGELOG/2026.12.8.md` + npm `dist-tags`
+- **章节三 / Gemini 4 缓存写入计费变更（2027-01-12 生效）**：价格注释新增一段——自 **2027-01-12** 起 **Gemini 4 全系缓存写入按该服务档基础输入价的 1.25 倍计费**（今天写入不额外收费，表里的「缓存 $0.15 / $0.20」是读取价不是写入价）；作为交换，**95% 读取折扣（0.05x）的默认最短 TTL 为 5 分钟**，并可在生效前选择退出缓存写入；四个 Gemini 4 档目前仍只支持隐式缓存、最低命中前缀 4,096 token。依据：12-11 release notes 与 `/docs/caching`「Upcoming Gemini 4 caching and pricing changes」两处同文（`curl -L aistudio.google.com/docs/caching.md`）
+
+### 变更
+
+- **章节四 / Claude Code 2.1.341 → 2.1.345**（2026-12-10 22:04Z；GitHub 标 Latest，**跳过 2.1.342–2.1.344**）：① **失败的工作流可续跑**（`/workflows` 按 `p` 恢复，已完成的 agent 不重跑）；② **企业登录两条新路**——`/login` 新增 Workforce Identity（Vertex AI）与 Microsoft Entra ID（Foundry），替代 gcloud / az，管理员须先在 IdP 登记 `/gateway-sign-in/callback`；③ 托管设置补 `permissions.webFetchAllowRulesSkipAsk` 与 `sandbox.allowManagedExcludedCommandsOnly`；④ **被标记为「密码学分析」的消息自动降档**（Fable 5.2 → 5.1、Opus 5.5 → Opus 5）；⑤ 观测面（钩子拿得到 `model` 与 `context_window.context_window_size`、OTel 新增 `canonical_model` 与每请求成本）；⑥ `/release-notes` 改名 `/changelog`、`claude login` / `logout` 改指 `claude auth`；⑦ 全屏 Shift+点击选文本。修复记：**Node 18 / 20 上 `npm install` 装成 6 月的 2.1.197**、MCP 工具过大卡在「Prompt is too long」、改完 MCP 配置被跳过 15 分钟、休眠唤醒后本地 MCP 超时、macOS/Linux 停本地 MCP 误杀无关进程、`claude purge` 在软链下假成功；破坏性变更：托管 `sandbox` 的非法值不再被忽略
+- **章节四 / Claude Code 通道表述再次更正**：昨日写的「npm `latest` / `next` 均已回到 2.1.341，脱钩至此收束」**在 12-11 已不成立**——实测 npm `latest` 仍停 **2.1.341**、`next` 指向 **2.1.345**、`stable` 仍 2.1.332，而 GitHub Latest 已是 2.1.345，**反向脱钩**。**上次判断错在哪 → 这次依据什么更正**：把「已追平」写成了收束性结论，但 `next` 才是新版本的 first stop，`latest` 前移有滞后；写法规避「已同步」这类长期判断，改成「当日三个 tag 各指哪里 + 判 stable 以 GitHub Latest 为准」
+- **章节四 / Codex CLI 0.175.0 → 0.177.1**（2026-12-11 05:52Z）：12-10 19:52Z 起 15 小时内连发 **0.176.0 / 0.176.1 / 0.177.0 / 0.177.1**，**0.176.1 与 0.177.1 无 release 正文、按补丁处理**。0.177 线：`/plugins` 搜已装 ChatGPT 插件并用 `@` 引用、对话 / 侧聊 / Command Center 任务切换保留实时输出与编辑器状态、Vim 模式支持 `3w` / `2dd` 数字前缀与 `P` / `X` / `S`、经托管网关导出 OTel。0.176 线：**审批请求默认直接找你**（自动复核改为显式开 `approvals_reviewer`）、归档会话可搜可恢复（`R` 还原）、一次粘多张图、`codex exec --json` 上报消息阶段与子代理创建事件。修复记：切线程不再丢流式回复或错投排队输入、Cloud 断连补回回复与排队输入、旧 MCP 服务器拒绝发现请求后可重连、`codex exec review` 不再挂住、OpenBSD 剪贴板、项目指令加载放宽到 5 分钟
+- **章节一 / 12-10 的 v2026.12.7 行补接替标记**：加「12-11 由 2026.12.8 接替」，沿既有写法
+- **章节二 / 章头核查日期 12-09 → 12-11**：写明当日复核结论（阿里云 Token Plan 帮助文档仍为 **12-08 版**、腾讯云仍为 **12-04 版**，档位价、积分额度、新客价截止日 2027-01-01 均无变），保留 12-09 的团队版坐席价补记为「此前」
+
+### 修复
+
+- **章节二 / 腾讯云 DeepSeek 原厂直供的下线表述**：「**将于 2026-12-10 下线**」→「**官方标注 2026-12-10 下线**（截至 12-11，帮助文档仍停在 12-04 版、清单未刷新为「已下线」，实际可用性以控制台为准）」。**上次判断错在哪 → 这次依据什么更正**：原文照抄页面上的将来时，日期一过就变成无法自证的表述；官方页当日仍未更新，既不能写「已下线」（无依据）也不该继续写「将于」（时态已过期），故改为「官方标注 + 文档版本 + 以控制台为准」的三段式，与阿里云促销截止日的处理口径一致
+
+### 工程
+
+- 外链体检 **184 条**：200 共 167 条；403×10（zhihu×5、arena.ai、claude.ai、grok.com 的 Cloudflare 盾、replit、producthunt）、401×3（`api.deepseek.com` 三入口，无 Key 的预期值）、429×1（cursor.directory）、521×1（CSDN 反爬）、307×1（`platform.minimax.io` 客户端跳转）、000×1（清单里残留的裸 `https://` 片段，非正文链接）。**无死链**；本次未引入新外链
+- `npm run build` 通过（VitePress 1.6.4，1.87s）
+- 未跑 `update_stars.sh`、未核任何 star 数字（star 由周日 20:30 的独立任务负责）
+- 备注：`docs/public/ai-wiki-project-simple.png` 属约定不入库文件，出现于 `git status` 属预期，未纳入提交
+- 未写入：Gemini Transcribe 1 / Transcribe Live 1（音频转写线不在本章主表）、`gemini-omni-1.1-flash` 弃用（本书无该模型行）、OpenClaw `2026.12.9-beta.3`、Codex `0.178.0-alpha.3`、DSH `0.3.0-alpha.1`（均预发布）、Grok Build changelog（12-11 仍被 Cloudflare 挡成 JS 壳，当日无法核）
+
+---
+
 ## 2026-12-10 23:00 · 每日时效更新
 
 > 例行日增量：核对 12-09 之后的官方口径。**模型侧连续第九天静止**——OpenAI changelog 仍停 12-06（只有 Java SDK 5.0），Anthropic 12-09 只有 Managed Agents 的自定义工具权限策略、Messages API async tools、Admin API 的 IP 白名单（无模型档），Google changelog 仍停 12-08（Managed Agents Dashboard + `gemini-nano-banana-3` GA，图像线不在范围），DeepSeek 停 11-13，智谱定价页仍止于 GLM-5.4（无 5.5），Kimi 仍 K3.1 Pro、Mistral 仍 Large 4、MiniMax 仍 M4 / M3.1 Flash（M3 在 Legacy 永久 5 折）。实质变化三处：OpenClaw **v2026.12.7**、Claude Code **2.1.341**（且 npm `latest` 追平）、Kimi 官方补记 **K2 系列 12 月底全线下线**。
