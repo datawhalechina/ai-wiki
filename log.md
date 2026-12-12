@@ -4,6 +4,40 @@
 
 ---
 
+## 2026-12-12 23:00 · 每日时效更新
+
+> 例行日增量：核对 12-11 之后的官方口径。**模型侧十天的静止在今天被打破**——OpenAI 于 12-11（成立 11 周年）发布 **GPT-6.3 Astra**，距 6.2 仅 24 天，价格原地不动（$8/$40）；Anthropic 12-11 只有 Compliance API 可删项目（无模型档），Google 仍停 12-11（缓存写入计费，昨日已写），DeepSeek 仍停 11-13 且 `deepseek-flash` / `deepseek-v4-pro` 两档价目逐行无变，智谱仍止于 GLM-5.4（无 5.5），Kimi 仍 K3.1 Pro，MiniMax 仍 M4 / M3.1 Flash，Mistral 仍 Large 4，腾讯 Hy4 系列无变。工具侧则是密集发版：OpenClaw 一天连发 **12.9 → 12.10**、Claude Code **2.1.346**、Codex CLI **0.177.3**、Antigravity App **2.40.0**。
+
+### 新增
+
+- **章节三 / OpenAI GPT-6.3 Astra（2026-12-11 发布，`gpt-6.3-astra`）**：旗舰档改写为 6.3 Astra——$8/$40、缓存输入 $0.40、缓存写入 $10、**Fast $16/$80**，1.05M 上下文 / 922K 最大输入 / 128K 输出，知识截止 2026-05-18，输入超 272K 走长上下文 $16/$60。三条新能力：① **首次原生吃音频**（text / image / audio 入、text 出，不必先转写）；② **视频理解**（`video_read` 工具让模型自选片段、按不同帧率回看，帧间联合编码省 token）；③ **持久推理 persistent reasoning 进 beta**，单轮最长 **24 小时**跨工具调用连续试错（Codex 侧是 `/think persistent`）。依据：`platform.openai.com/docs/changelog.md`（12-11 三轮条目）+ `/docs/models/gpt-6.3-astra.md` + `/docs/pricing.md` 三处同值
+- **章节三 / 6.2 → 6.3 迁移的两个坑**：章节中原「迁到 GPT-6.2 的四个硬变化」改为「6.3 的两个坑 + 6.2 留下的四条」。新增：**6.3 Astra 不支持 Pro mode 与 Ultrafast mode**，`reasoning.mode: "pro"` 须删、`service_tier: "ultrafast"` 须改 `"fast"` 或省略；**Agents API 里已存会话的 `ultrafast` 不会因换模型名而失效**，必须把 `model` 与新 tier 放进同一请求，否则更新直接失败。依据：`platform.openai.com/docs/guides/latest-model.md`「Migrating from GPT-6.2 Astra」
+- **章节一 / OpenClaw v2026.12.9 与 v2026.12.10**：时间线新增 `2026-12-12` 一行覆盖两版（12.9 于 12-11 21:59Z、12.10 于 12-12 03:48Z，**北京时间都在 12-12**）。**12.10** 是只为接 Astra 的小补丁（8 个 in-range PR、基线剔除 12.9 的 0 个 PR）：捆绑 Codex 运行时升 **0.177.3** 以识别 Astra、新增 `/think persistent`、Astra 上下文 272K 起可切 1M 且 XHigh / Max 不必手动 override、**不再发送模型不支持的 Ultrafast**（含从 6.2 迁来的会话）、显式选 Astra 的音频直走 Astra、GPT-6 起套用官方推荐的并行工具调用与低 verbosity 默认值。**12.9** 是大版本（**2,752 个 commit / 1,745 个 PR / 201 位贡献者**）：本地 app 页与常驻 portal、等待可中断命令期间可插话（steering）、装完插件自动续跑原请求、worker 的提问就地弹出，另有**压缩机制换血**——改为「九段式任务状态检查点」（带有限长原话引用与历史指针），并移除退役的压缩设置（含 `contextLimits.postCompactionMaxChars`、provider 端压缩参数、旧插件压缩导出），升级需 `openclaw doctor --fix` 且 **Doctor 改过的配置不会因回滚代码而自动撤销**。依据：`releases/tags/v2026.12.9`、`v2026.12.10` 正文 + `CHANGELOG/2026.12.9.md` + npm `dist-tags`
+- **章节七 / Antigravity App 2.40.0（2026-12-11）**：10 项改进 + 24 项修复。内置浏览器标签可静音（含右键 Mute Tab）、长对话悬浮「回到顶部」、**Marketplace 升级时权限没变就保持插件启用**（只有声明新权限才暂停待审）、**企业策略真正落地**（组织或 MDM 关掉浏览器访问即禁用内置浏览器与 browser agent，Remote Control / remote agent / 远控权限预设 / 可用模型的组织策略一并强制）、远程 SSH 服务器连上即自动升级到与桌面端一致，另加 7 个合作方插件。依据：`antigravity.google/docs/changelog/` 的 `id="rel-hub-2.40.0"` 段（`data-release-time` 对应 2026-12-11）
+
+### 变更
+
+- **章节三 / 选型表与推荐行跟随旗舰换代**：编程场景表 `GPT-6.2 Astra` → **`GPT-6.3 Astra`**（仍 $8/$40、1.05M）；非编程场景「长文档分析」首选 `Gemini 4 Argon` → **`Gemini 4 Carbon`**，推荐行同步并补注「**Argon 12-15 起退场**，API 自动路由 Carbon，别再按 Argon 报价」；「同代多档」易错点补一句「6.2 与 6.3 都是往顶上盖一层，且 6.3 连价都没动，这轮拼的是能力不是价」
+- **章节三 / 医疗配置四档 → 七档**：12-11 新增 `gpt-6.3-astra-healthcare` / `gpt-6.1-terra-healthcare` / `gpt-6-luna-healthcare`，连同 6.2 Astra / 6.2 Sol / GPT-6 Astra / 6.1 Sol 共七档，**费率仍与对应基础模型同价**（6.3 Astra 仍 $8/$40、缓存 $0.40），促销价保到 2026-12-31。依据：`pricing.md` 的 `healthcare-model-configurations` 表 + 12-11 changelog
+- **章节三 / GPT-5 系的退场口径写实**：原「GPT-5.5 于 10-14 从 ChatGPT / Codex 下线、API 仍可调用」保留，另补「按官方弃用表 **GPT-5 系与 `o3` / `o3-pro` 的 API 关停日是 2026-12-11**」（弃用表 Shutdown date 列，未据此断言服务已停）
+- **章节四 / Claude Code 2.1.345 → 2.1.346**（2026-12-11 19:54Z；GitHub 标 Latest）：50 余项，主线是收严沙箱与企业可观测性——macOS 新增 `sandbox.allowNewRepositories`、**Claude Code 自身程序在沙箱内改只读**（项目里装了 Claude Code / Agent SDK 的须在沙箱外 `npm ci`）、**Linux 的 `bwrap` / `socat` 改为只认系统路径**（破坏性，须靠 `sandbox.bwrapPath` / `sandbox.socatPath` 指路）；`OTEL_LOG_SYSTEM_PROMPTS`、span 加 `error.type` 与工具名、**失败回合 span 状态改为 error**（按 error 计数的看板会跳）、`metadata.user_id` 带 `cc_entrypoint`；`claude mcp get` 隐藏敏感头（脚本读到 `[REDACTED]`）；后台 MCP 工具结果超 5 万字符改存文件。修复记：按 Esc 后下一条消息被忽略、大 `CLAUDE.md` 改动后长会话「Prompt is too long」、`timeout` 超 10 分钟命令被提前掐断、删后台会话连带删掉别的会话在用的 worktree（含未提交改动）、VS Code diff 改动被丢、CRLF 文件行尾漏 grep
+- **章节四 / Codex CLI 0.177.1 → 0.177.3**（2026-12-11 23:26Z，**跳过 0.177.2**）：单一主题——**捆绑模型目录默认项换成 `gpt-6.3-astra`**，并**同时上 Amazon Bedrock 与 Google Vertex AI**；Bedrock / Vertex 上隐藏不支持的 Persistent reasoning、Vertex 上隐藏 Fast 模式。另在正文「0.171 起默认换成 `gpt-6.2-sol`」后补「**0.177.3 起再换成 `gpt-6.3-astra`**」，避免与新版矛盾
+- **章节二 / 章头核查日期 12-11 → 12-12**：**阿里云 Token Plan 帮助文档已从 12-08 版刷新到 12-10 16:53 版**（四档价、Credits 额度、新客限时价截止日 2027-01-01 均无变）；腾讯云仍停在 12-04 21:02 版，四档价与积分无变
+
+### 修复
+
+- **章节二 / 腾讯云「原厂直供」的模型 ID 数量写错**：「各含 3 个带 `deepseek/` 前缀的模型 ID」→「**每档 3 个模型 ID：1 个不带前缀的正式版（如 `deepseek-v4-flash-202605`、`deepseek-v4-pro-202606`）+ 2 个带 `deepseek/` 前缀的原厂直供 ID**」，并把文档版本日更新到 12-04 21:02、注明该下线日已过而清单未刷新。**上次判断错在哪 → 这次依据什么更正**：上次只数了带 `deepseek/` 前缀的条目，漏掉同格里的裸 ID，把 3 个 ID 误记成 3 个前缀 ID；这次逐行读 130060 的可用模型表更正
+
+### 工程
+
+- 外链：**本次未引入任何新外链**（改动全部沿用既有链接），故未做全量体检
+- `npm run build` 通过（VitePress 1.6.4，1.87s）
+- 未跑 `update_stars.sh`、未核任何 star 数字（star 由周日 20:30 的独立任务负责）
+- 备注：`docs/public/ai-wiki-project-simple.png` 属约定不入库文件，出现于 `git status` 属预期，未纳入提交
+- 未写入：**GLM-5.5**（路透 11-26 称可能推迟到 2027 年一季度，单一信源且官方无发布，维持「5.5 未发布」）；**Qwen4.1**（查无此事，百炼仍 Qwen4-Max + Qwen3.8 系）；OpenClaw `2026.12.12-beta.1`、Codex `0.178.0-alpha.3`（预发布）；Pi `v1.9.0 / v1.9.1 / v1.10.0`（本章 Pi 条目不标版本号，沿用既有约定，仅记为「可跟踪」）；Antigravity 7 个合作方插件的功能介绍（正文只列名，不评用途）
+
+---
+
 ## 2026-12-11 23:00 · 每日时效更新
 
 > 例行日增量：核对 12-10 之后的官方口径。**模型侧连续第十天静止**——OpenAI changelog 仍停 12-06，Anthropic 12-10 只有 Admin API 的项目标签（beta）与 Messages Batch 的 OpenTelemetry span（无模型档），DeepSeek 停 11-13，智谱仍止于 GLM-5.4，Kimi 仍 K3.1 Pro、Mistral 仍 Large 4、MiniMax 仍 M4 / M3.1 Flash。Google 有两批动作但都不在主表：12-10 发 **Gemini Transcribe 1 / Transcribe Live 1**（音频转写线，本章未列）、**`gemini-omni-1.1-flash` 弃用并路由到 1.2**（本书只在世界模型一节提到 Omni，无独立模型行）；12-11 公布**Gemini 4 缓存写入计费变更**，这条写进了本章的价格注释。实质变化集中在客户端与 Claw 生态：OpenClaw **v2026.12.8**、Claude Code **2.1.345**、Codex CLI **0.177.1**（15 小时内连发四版）。
