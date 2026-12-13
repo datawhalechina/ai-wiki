@@ -4,6 +4,18 @@
 
 ---
 
+## 2026-12-13 20:30 · 每周 star 刷新
+
+> 例行周更：仅刷 GitHub star 数字，不动版本号 / 价格 / 模型清单（那些归每日时效任务）。
+
+### 工程
+
+- **star 刷新 40 处 / 8 个章节页**（ch01 / ch04 / ch05 / ch06 / ch07 / ch08 / ch09 / ch10），`scripts/update_stars.sh --check` 一轮即全绿（51 条，50 条值未变）
+- 涨幅前三：`deepseek-ai/deepseek-harness` 291.4K→**294.3K**（+2.9K）、`nousresearch/hermes-agent` 268.7K→**271.4K**（+2.7K）、`anthropics/skills` 205.0K→**207.6K**（+2.6K）
+- 清单 `scripts/stars.manifest` 无增删、无片段调整（本周新增条目未出现新的带 star 工具行）；`microsoft/agent-framework` 仍注释停用（stargazers 未回到 10000 量级）
+
+---
+
 ## 2026-12-12 23:00 · 每日时效更新
 
 > 例行日增量：核对 12-11 之后的官方口径。**模型侧十天的静止在今天被打破**——OpenAI 于 12-11（成立 11 周年）发布 **GPT-6.3 Astra**，距 6.2 仅 24 天，价格原地不动（$8/$40）；Anthropic 12-11 只有 Compliance API 可删项目（无模型档），Google 仍停 12-11（缓存写入计费，昨日已写），DeepSeek 仍停 11-13 且 `deepseek-flash` / `deepseek-v4-pro` 两档价目逐行无变，智谱仍止于 GLM-5.4（无 5.5），Kimi 仍 K3.1 Pro，MiniMax 仍 M4 / M3.1 Flash，Mistral 仍 Large 4，腾讯 Hy4 系列无变。工具侧则是密集发版：OpenClaw 一天连发 **12.9 → 12.10**、Claude Code **2.1.346**、Codex CLI **0.177.3**、Antigravity App **2.40.0**。
