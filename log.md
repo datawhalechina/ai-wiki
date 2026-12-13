@@ -4,6 +4,29 @@
 
 ---
 
+## 2026-12-13 23:00 · 每日时效更新
+
+> 例行日增量：核对 12-12 之后的官方口径。**模型侧全线静止**——OpenAI 最新条目仍是 12-11（GPT-6.3 Astra）、Anthropic 12-11、Google 12-11（Gemini 4 缓存计费）、DeepSeek 仍停 11-13 且两档价目逐行无变；智谱定价页仍止于 GLM-5.4、Kimi 仍 K3.1 Pro、阿里百炼仍只有 `qwen4-max`。今天的实质变化落在**订阅套餐的模型覆盖**与**决策模型品类**：MiniMax 把自部署 DeepSeek V4.1 Flash 放进 M Plan 全档位（12-13）；Cloudflare 把决策模型做成开放权重（Clef 2，Apache 2.0）。
+
+### 新增
+
+- **章节二 / MiniMax M Plan 接入 DeepSeek-V4.1-Flash（2026-12-13，四档全开）**：M Plan 的语言模型列从「仅 MiniMax 系列」改为「**M4 / M3.1 Flash + DeepSeek-V4.1-Flash**」，并在额度规则里补一句「Go–Build 档上 **DeepSeek V4.1 Flash** 也只计周额度、不占 5 小时额度」。官方口径：模型为 **MiniMax 自部署**，按 DeepSeek 刊例价对齐峰谷分时，套餐在此基础上再叠加倍率（四档 1× / 3× / 7.5× / 11.5× 未变）。依据：`platform.minimax.io/docs/m-plan/intro.md` 的 Available models 与 Usage limits 两表（与 `docs/llms.txt` 中 `m-plan/minimax-code.md` 的说明一致），并与当日多家转述的「M4 做规划 + Flash 做执行省约 72% token」相互印证——后者是厂商营销口径，未写入正文
+- **章节三 / 决策模型的第三条路：Cloudflare Clef 2（开放权重）**：在「形态速查」表的决策模型行补第三家，并新增一节。要点：模型 ID `@cf/cloudflare/clef-2`，输入为 `state`（字符串 / JSON / 对象）+ 前置**最多 32 张图**（合计 ≤ 16 MiB，不收音视频，那类走 `clef-omni`），一次请求 **1–64 个**问题（`noul` / `choice` / `score` 三原语），**上下文 65,536**，**$0.24 / 百万输入 token 且输出不计费**，托管版零数据保留；**权重以 Apache 2.0 放在 HF（`Cloudflare/clef-2`，12-08 建仓、12-11 更新，标签标注底座 `qwen4_moe`）**，可自托管。依据：`developers.cloudflare.com/workers-ai/models/clef-2/` + HF API 的仓库元数据两处
+
+### 变更
+
+- **章节四 / Codex CLI 0.177.3 → 0.177.4**（2026-12-12 21:59Z，npm `latest` 同步）：**release 正文只挂 compare 链接，实际仅一条修复**——composer 预测不再继承源回合的 access program，此前模型目录在启动后发生变化、或预测走了另一个模型时会失败。已把 0.177.3 的内容降为「前一版」保留，默认模型仍是 `gpt-6.3-astra`
+- **章节四 / DSH 两个 dist-tag 分叉**：原写「`latest` 与 `next` 均已指向 `0.2.2-rc.5`」，实测 **`next` 已于 2026-12-12 前移到 `0.3.0-rc.1`**（`latest` 仍 `0.2.2-rc.5`、11-18）——表格行与正文两处同改，并补 `0.3.0-rc.1` 的轮廓：代码审阅页面、**MCP / CLI 连接器管理**（内置 Linear / Notion / 腾讯文档 / 飞书 / 企业微信 / 腾讯会议 / 钉钉，可从 Codex / Claude Code 导入 MCP）、Web 远程连接（二维码 / 设备配对）、插件市场支持 Git 仓库作源、会话状态面板与 `/side` 侧栏对话、云端语音输入、四个实验性插件（语音朗读 / 会话续跑 / 时间线 / IM），另有一条迁移项——**Office 能力统一收到 `/office`**，旧命令与自定义配置需改。依据：`npm view @deepseek-ai/dsh dist-tags` + `releases/tag/dsh-v0.3.0-rc.1` 正文
+- **章节三 / OpenAI 缓存写入补两档口径**：原文只写「缓存写入 $10」，现补「默认 30 分钟保留、1.25 倍输入价；TTL 设成 `"12h"` 则按 2.5 倍即 $20」。依据：`/docs/pricing.md` 新增的 30m write / 12h write 两列（6.3 Astra $10 / $20）+ `/docs/guides/prompt-caching.md` 的 retention 表（30m=1.25×、12h=2.5×，均为写入总价而非附加费）
+- **章节二 / 章头核查日期 12-12 → 12-13，并纠正一处指代不清**：此前写「阿里云 Token Plan 帮助文档已刷新到 12-10 16:53 版」，实为**总览页**（`token-plan-overview`）刷新到该版本，而**个人版页**（`token-plan-personal-overview`）自 **12-08 17:02** 起未再变——这次把两个页面分开写。四档价 39/79/139/312、Credits 2万/4.5万/8万/20万、新客价截止 2027-01-01 均无变；腾讯云仍停在 12-04 21:02 版
+
+### 工程
+
+- 外链全量体检 **186 条**：171 个 200（含 35 条并发超时后单条复检恢复），403×9（zhihu×5、arena.ai、claude.ai、grok.com 盾、replit、producthunt）、401×3（deepseek 无 Key）、429×1（cursor.directory）、521×1（CSDN 反爬）、307×1（platform.minimax.io 客户端跳转）、301×1（`platform.openai.com/docs` 正常改址）；**无死链，本次未引入新外链**
+- `npm run build` 1.89s 通过
+
+---
+
 ## 2026-12-13 20:30 · 每周 star 刷新
 
 > 例行周更：仅刷 GitHub star 数字，不动版本号 / 价格 / 模型清单（那些归每日时效任务）。
