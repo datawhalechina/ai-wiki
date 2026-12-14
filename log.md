@@ -4,6 +4,38 @@
 
 ---
 
+## 2026-12-14 23:00 · 每日时效更新
+
+> 例行日增量：核对 12-13 之后的官方口径。模型侧第一次有实质位移——**DeepSeek 把 `deepseek-flash` 从 V4.1-Flash-1017 滚到 V4.1-Flash-1214**，并首次为 **Computer Use** 专门训练；工具侧 **OpenClaw 一天两发**（stable 2026.12.11 + LTS 跨月重定基线 2026.11.33）、**DSH 的 `latest` 追到 0.3.0-rc.2**。另修一处连续三周的漏记：**Antigravity CLI 实为 1.5.30（12-12），不是 1.5.16**。
+
+### 新增
+
+- **章节三 / DeepSeek：Computer Use 小节（2026-12-14）**：补一节说明「让模型自己操作桌面」的边界与落法。官方口径——**只有 V4.1-Flash-1214 及之后的版本支持**，`V4.1-Flash-1017` 与 `V4-Pro` 没有为此训练、不推荐使用；走 DeepSeek 平台仍叫 `deepseek-flash`，走第三方要先确认服务的是 1214 或更新。落地走 agent 运行时：**DSH 内置、默认关闭**（侧栏 Plugins → 内置插件配置），macOS 另需**辅助功能 + 屏幕录制**两项系统权限，`agent 只能控制你批准过的应用`。依据：`api-docs.deepseek.com/guides/computer_use`（Supported Models 段）+ 12-14 changelog
+- **章节四 / DSH `0.3.0-rc.2`（2026-12-14 08:36Z）**：补一段说明——主题只有一条，把 **Computer Use 变成可开关的内置项**，同时给经 npm 分发的 CUA helper 补签名、提供官方 `cua-mcp` 模板（`dsh --profile cua-mcp`）；修复旧 profile 里已弃用的 `agents` 配置导致启动失败、会话面板展开异常
+
+### 变更
+
+- **章节三 / `deepseek-flash` 指向 V4.1-Flash-1017 → V4.1-Flash-1214**：① 国产模型总表与「模型层」表同步改版本日期，并注明**架构沿用 1017**（552B MoE / 8B 预填充·16B 解码激活 / 原生多模态 / 1M / MIT），这一版主打**长程任务**——用并行工具调用压缩等结果的往返，官方称在 **NVIDIA 与昇腾 950DT 上联合训练**；② 选型表三处（编码梯队、低成本大批量、日常编码、低成本试验）与「滚动别名」规则一并回扫；③ 计费与接口不变（低峰 $0.003/$0.15/$0.60、并发 2,500）。依据：12-14 changelog（`api-docs.deepseek.com/updates`）+ 定价页 MODEL VERSION 栏 + HF `deepseek-ai/DeepSeek-V4.1-Flash-1214`（12-12 建仓、12-14 更新、MIT）三处互证
+- **章节一 / OpenClaw stable v2026.12.10 → v2026.12.11**（12-14 10:47Z，补丁版，官方口径 **164 PR / 62 直接提交 / 67 贡献者**）：新增当日行，重点记六条——群组工具与媒体权限**跟随本回合请求者**、Gateway 重启保住在跑会话与已确认追问、ACP 编辑器会话补齐问答与重连补回复、更新遵循请求的 Git release tag、模型选择接受原生 / ACP 运行时的 ref 且 Doctor 不再改写合法配置、原生 ACP 会话遵守 Codex app 与插件设置；Changes 段两条（Google AI Ultra 月度剩余额度进 Models/Usage/`/status`、插件 SDK 暴露托管模型厂商元数据）
+- **章节一 / extended-stable 2026.10.35 → 2026.11.33**（12-14 04:02Z，官方未给规模数字）：**LTS 线第一次跨月重定基线**——从 10 月线换到**签名的 2026.11.13**，累积 2026.10.34 以来的 Gateway 与插件改进，八条 Highlight（可定时 / 演练的更新、会话与 Gateway 恢复、ClawHub agent 模板 `CLAW.md`、OpenClaw ID 隧道、浏览器接管、对话插话与排队消息编辑、Gateway 服务安装参数）。分发不含原生应用；npm `extended-stable` 已前移（12-14 实测）。同步给 12-06 行与 09-19 行的「现 extended-stable」指针换到 2026.11.33
+- **章节四 + 章节七 / Antigravity CLI 1.5.16 → 1.5.30**（12-12 标 Latest）：补齐 11-24 之后**半个月连发 14 版**（1.5.17–1.5.30）的主线——`agy conversations list/clear/compact` 会话管理、`agy login/logout` 与 `agy usage`、`--remote-agent` 的远程项目脚本与 `/credentials`、`agy acp` 的**多模态提示（音频/视频/PDF）**与单进程 HTTP MCP、`/diff` 的鼠标支持与 `f:`/`-f:` 路径过滤、企业与 GCP 会话的 Orchestrator 动态选模、1.5.30 的**本地 MCP 服务器回落到捆绑 Python** 与 Context 百分比指示器
+- **章节四 / DSH dist-tag 判断更正**：12-13 写「`latest` 停 `0.2.2-rc.5`、`next` 走 `0.3.0-rc.1`，两标签分叉」，12-14 实测 **`latest` 与 `next` 都已到 `0.3.0-rc.2`**、`alpha` 为 `0.3.0-alpha.1`——分叉只维持两天即收束；表行与「当前版本」段同改，插件版本区间提示从 `0.2.x` 改为 `0.3.x`
+- **章节二 / 章头核查日 12-13 → 12-14**：阿里云 **Token Plan 个人版页已刷新到 12-14 11:53**，四档价 39/79/139/312、Credits 2万/4.5万/8万/20万、新客限时价截止 2027-01-01 均无变；模型表里的 DeepSeek 仍是 `deepseek-v4.1-flash` 与 `-1017`、**未跟进 1214**；腾讯云仍停在 **12-04 21:02 版**，两线四档价与积分无变
+
+### 工程
+
+- 外链全量体检 **186 条**：171 个 200；403×9（zhihu×5、arena.ai、claude.ai、grok.com 盾、replit、producthunt）、401×3（deepseek 无 Key）、429×1（cursor.directory）、521×1（CSDN 反爬）、307×1（platform.minimax.io 客户端跳转）；3 条并发失败单条复检——`easy-vibe`、`awesome-dsh-plugin`、`bolt.new`（需 `--http1.1`）均 200。**无死链，本次未引入新外链**
+- `npm run build` 1.92s 通过；本次只改 5 个章节页（ch01 / ch02 / ch03 / ch04 / ch07）
+
+### 判断更正（上次错在哪 → 这次依据什么）
+
+1. **Antigravity CLI 连续三周写成 1.5.16，实际已到 1.5.30**。错因：取版本用 `grep -oE "rel-(hub|cli)-[0-9.]+" | sort -u | tail`——**字母序排序后 `rel-cli-*` 永远排在 `rel-hub-*` 之前**，`tail` 只留下 hub 锚点，于是 12-09 起误判「`rel-cli-` 锚点已从页面消失、无新版本」。这次改为按 `id="rel-cli-<ver>"` 切块解析并按数值取最大，才看到 1.5.17–1.5.30 全在页面上。以后凡「某类锚点消失」，先用 `grep -c` 数一下再下结论
+2. **12-13「DSH 两标签分叉」是当日快照，不是趋势**。dist-tag 只能写「当日实测指向哪里」，不要外推成「从此分叉」——这次两天就收束
+3. **`deepseek-flash` 是滚动别名，版本号必须每天回扫**。此前多轮写 1017 都没错（当时确实指向它），但 12-14 静默换到 1214，且**不动模型名、不动价格**——只核价格页是发现不了的，要看定价页的 MODEL VERSION 栏或 changelog
+4. **腾讯云文档未跟进 DeepSeek 1214**：12-04 版帮助文档的通用线仍写 `DeepSeek-V4.1-Flash-1017`，属官方文档滞后，正文按「文档版本日」照录，不写成「已升级」
+
+---
+
 ## 2026-12-13 23:00 · 每日时效更新
 
 > 例行日增量：核对 12-12 之后的官方口径。**模型侧全线静止**——OpenAI 最新条目仍是 12-11（GPT-6.3 Astra）、Anthropic 12-11、Google 12-11（Gemini 4 缓存计费）、DeepSeek 仍停 11-13 且两档价目逐行无变；智谱定价页仍止于 GLM-5.4、Kimi 仍 K3.1 Pro、阿里百炼仍只有 `qwen4-max`。今天的实质变化落在**订阅套餐的模型覆盖**与**决策模型品类**：MiniMax 把自部署 DeepSeek V4.1 Flash 放进 M Plan 全档位（12-13）；Cloudflare 把决策模型做成开放权重（Clef 2，Apache 2.0）。
