@@ -58,6 +58,7 @@
 - 欢迎通过 PR 完善内容、修复链接、补充新工具
 - 如需参与 Datawhale 项目协作，可参考 [Datawhale 开源项目指南](https://github.com/datawhalechina/DOPMC/blob/main/GUIDE.md)
 - 内容变更请同步更新 [`log.md`](log.md)（Changelog，按日期分组）
+- [LynxFlow](https://www.lynxflow.co/) - 410 款人工精选双语 AI 工具导航与模型索引（每日自动巡检、开放 JSON 接口），配套双语 AI 工程与 140 篇深度研究博客 [blog.lynxflow.co](https://blog.lynxflow.co/)。
 
 ## 维护
 
