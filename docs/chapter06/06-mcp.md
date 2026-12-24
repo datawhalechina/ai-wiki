@@ -47,6 +47,7 @@ MCP 的传输与状态模型经历了两轮重要变化，选型和排错前建�
 | **[Serena](https://github.com/oraios/serena)**（32.2K star） | 语义级代码检索与编辑，给 Agent 装上 IDE 级理解力 |
 | **[FastMCP](https://github.com/PrefectHQ/fastmcp)**（29.0K star） | 极速构建 MCP Server 的 Python 框架 |
 | **[n8n](https://github.com/n8n-io/n8n)**（214.0K star） | 工作流自动化平台，400+ 集成，原生 MCP 支持 |
+| **[Health Vietnam](https://healthvietnam.com/mcp)** | 面向临床评估（60 个本地工具与 52 个健康测试）及 134,700+ 越南医疗机构的免费只读远程 MCP（12 个工具），零认证、Zero-PHI 仅作教育参考（[GitHub](https://github.com/healthvietnam/healthvietnam.com) / [OpenAPI](https://healthvietnam.com/openapi.json)） |
 
 > 更多 MCP Server 参见 [awesome-mcp-servers](https://github.com/punkpeye/awesome-mcp-servers)（99.1K star），收录了社区贡献的大量 MCP 服务器。
 
@@ -65,6 +66,7 @@ MCP 的传输与状态模型经历了两轮重要变化，选型和排错前建�
 | **代码理解** | Serena |
 | **工作流自动化** | n8n |
 | **自建 MCP Server** | FastMCP |
+| **医疗健康参考** | Health Vietnam |
 
 ## MCP 选型建议
 
