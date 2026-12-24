@@ -4,6 +4,12 @@
 
 ---
 
+## 2026-12-24
+
+### 新增
+
+- **章节六 / MCP**：补充 **Health Vietnam** 免费只读远程 MCP 服务（`https://healthvietnam.com/mcp`，12 个只读工具，Zero-PHI 仅作教育参考）及场景导航行。
+
 ## 2026-12-14 23:00 · 每日时效更新
 
 > 例行日增量：核对 12-13 之后的官方口径。模型侧第一次有实质位移——**DeepSeek 把 `deepseek-flash` 从 V4.1-Flash-1017 滚到 V4.1-Flash-1214**，并首次为 **Computer Use** 专门训练；工具侧 **OpenClaw 一天两发**（stable 2026.12.11 + LTS 跨月重定基线 2026.11.33）、**DSH 的 `latest` 追到 0.3.0-rc.2**。另修一处连续三周的漏记：**Antigravity CLI 实为 1.5.30（12-12），不是 1.5.16**。
