@@ -38,6 +38,7 @@
 | **[JetBrains Air](https://www.jetbrains.com/air/)** | JetBrains | 把 JetBrains 六个月来围绕 agentic 开发的工作整合成一套产品体系 | **2026-09-22 发布**。含 Air in IDEs（IDE 内插件）、Air Teams（团队云端协作）、Air Governance（原 JetBrains Central，治理与成本）、Air Context（语义索引）、Air Gateway（把终端 agent 接进来）。坚持**多供应商**：可接 Claude Agent、Codex、Copilot、OpenCode、Junie，以及任何实现 **ACP**（Agent Client Protocol，JetBrains 与 Zed 共同制定）的 agent |
 | **[Warp](https://www.warp.dev/)** | Warp | 从终端起家的 ADE，配云端编排平台 **Oz** | **2026-04-28 开源**核心产品（65K star），并提出"Open Agentic Development"模式：非技术用户提需求，agent 在公开仓库里实现并提交 PR。Oz 可把 **Claude Code、Codex、Warp Agent 并排跑在同一控制面**（2026-05-19），带跨 harness 持久记忆、自动多 agent 编排、企业级权限与成本上限 |
 | **[Emdash](https://github.com/generalaction/emdash)** | 开源（YC W26，MIT） | 桌面端多 agent 编排，用 **git worktree** 给每个 agent 隔离工作目录 | 可接入 **31+ 种 CLI agent**（Claude Code、Codex、Gemini CLI、OpenCode、Cline、Droid 等），支持 SSH 远程跑长任务（6.4K star） |
+| **[pi-n](https://github.com/zhexusun10/pi-n/blob/main/README.zh-CN.md)** | 开源（MIT） | 基于 Pi 的本地桌面端 AI 编程工作台。用一个 Pi 编码，也可把任务编译成多个 Pi 并行执行 | [Compile 模式](https://github.com/zhexusun10/pi-n/blob/v2.9.1/README.zh-CN.md#L217-L253) 将关键决策和验收条件写进每个任务。各节点通过 Git 工作区交接代码，默认互不传话。开启 Feedback 后，审查节点可以把问题发回对应节点返工 |
 
 > **为什么必须用 git worktree 隔离**：多个 agent 同时改同一份代码会互相覆盖。给每个 agent 一个独立 worktree（各自一个目录、共享同一份 `.git`），跑完再用 diff 视图挑最优结果合并——这是 2026 年"多 agent 并行"能真正落地的前提，也是 ADE 这个品类成立的技术基础。
 
